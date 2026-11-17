@@ -103,9 +103,6 @@
     "typescript": "^5"
   },
   "pnpm": {
-    "overrides": {
-      "zustand": "4.5.5"
-    },
     "onlyBuiltDependencies": [
       "@prisma/client",
       "@prisma/engines",
@@ -116,5 +113,8 @@
       "sharp",
       "unrs-resolver"
     ]
+  },
+  "overrides": {
+    "zustand": "4.5.5"
   }
 }
