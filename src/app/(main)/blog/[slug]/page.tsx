@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import { Metadata } from "next";
 import { blogSource, authorSource } from "@/lib/source";
+import { siteConfig } from "@/lib/config";
 import { mdxComponents } from "@/mdx-components";
 import Link from "next/link";
 import Image from "next/image";
@@ -18,6 +20,52 @@ import { SiteFooter } from "@/components/site-footer";
 export async function generateStaticParams() {
     const params = blogSource.generateParams();
     return params.map(p => ({ slug: p.slug[0] }));
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+    const { slug } = await params;
+    const page = blogSource.getPage([slug]);
+
+    if (!page) {
+        return {};
+    }
+
+    const title = page.data.title;
+    const description = page.data.description ?? siteConfig.description;
+    const publishedTime = page.data.date
+        ? new Date(page.data.date).toISOString()
+        : undefined;
+    const authors = (page.data.authors ?? [])
+        .map((authorSlug) => authorSource.getPage([authorSlug])?.data.title)
+        .filter((name): name is string => Boolean(name));
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: page.url,
+        },
+        openGraph: {
+            type: "article",
+            title,
+            description,
+            url: page.url,
+            publishedTime,
+            authors: authors.length > 0 ? authors : [siteConfig.author.name],
+            tags: page.data.tags,
+            ...(page.data.image ? { images: [{ url: page.data.image, alt: title }] } : {}),
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            ...(page.data.image ? { images: [page.data.image] } : {}),
+        },
+    };
 }
 
 export default async function BlogPostPage({
@@ -40,8 +88,41 @@ export default async function BlogPostPage({
         .map((slug) => authorSource.getPage([slug]))
         .filter(Boolean);
 
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: page.data.title,
+        description: page.data.description ?? siteConfig.description,
+        url: absoluteUrl(page.url),
+        datePublished: page.data.date
+            ? new Date(page.data.date).toISOString()
+            : undefined,
+        image: page.data.image ? absoluteUrl(page.data.image) : undefined,
+        author:
+            resolvedAuthors.length > 0
+                ? resolvedAuthors.map((author) => ({
+                      "@type": "Person",
+                      name: author!.data.title,
+                      url: absoluteUrl(author!.url),
+                  }))
+                : {
+                      "@type": "Person",
+                      name: siteConfig.author.name,
+                      url: siteConfig.url,
+                  },
+        publisher: {
+            "@type": "Person",
+            name: siteConfig.author.name,
+            url: siteConfig.url,
+        },
+    };
+
     return (
         <div className="flex min-h-screen flex-col bg-background">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <SiteHeader />
 
             <main
@@ -119,6 +200,7 @@ export default async function BlogPostPage({
                                             src={page.data.image}
                                             alt={page.data.title}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, 768px"
                                             className="object-cover"
                                             priority
                                         />

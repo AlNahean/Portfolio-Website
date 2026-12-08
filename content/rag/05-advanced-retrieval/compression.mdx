@@ -7,7 +7,7 @@ difficulty: "advanced"
 
 **Contextual Compression** is an advanced retrieval refinement technique that solves the "Needle in a Haystack" problem. In a standard RAG system, if you retrieve 5 chunks of 1000 characters each, you are forcing the LLM to process 5000 characters of data, most of which might be irrelevant to the query. Contextual Compression uses a secondary LLM (the **Compressor**) to extract only the most relevant sentences from every chunk, creating a high-density "Super-Context."
 
-### Engineering Trade-offs
+## Engineering Trade-offs
 
 | Feature | Technical Impact |
 | :--- | :--- |

@@ -7,7 +7,7 @@ difficulty: "advanced"
 
 **Corrective RAG** (CRAG) and **Self-RAG** represent a new frontier in "Refined Inference." Instead of blindly trusting a vector store, these architectures introduce an **Evaluator** to grade every retrieved document. If the document is irrelevant, CRAG triggers a **fallback search** (e.g., a web search or a larger corpus lookup). Self-RAG takes this further by generating "Reflection Tokens" that judge whether the final answer is grounded in the provided facts, allowing for real-time self-correction during the token generation phase.
 
-### Engineering Trade-offs
+## Engineering Trade-offs
 
 | Feature | Technical Impact |
 | :--- | :--- |

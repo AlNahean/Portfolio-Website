@@ -1,22 +1,37 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Github, Linkedin, Award, Microscope, Video } from "lucide-react";
+import { Github, Linkedin, Award, Microscope } from "lucide-react";
 
 const PhysicsBadge = dynamic(() => import("@/registry/ui/physics-badge"), {
     ssr: false,
 });
 
 export function HeroSection() {
+    const [showBadge, setShowBadge] = useState(false);
+
+    useEffect(() => {
+        if (!window.matchMedia("(min-width: 1024px)").matches) return;
+
+        const activate = () => setShowBadge(true);
+        const events = ["pointermove", "pointerdown", "keydown", "scroll"] as const;
+        events.forEach((evt) => window.addEventListener(evt, activate, { once: true, passive: true }));
+
+        return () => {
+            events.forEach((evt) => window.removeEventListener(evt, activate));
+        };
+    }, []);
+
     return (
         <section id="about" className="relative w-full min-h-[calc(100vh_-_65px)] flex items-center overflow-hidden pb-8">
 
             {/* --- 3D BACKGROUND LAYER --- */}
             {/* Positioned absolutely to fill the right half, serving as a backdrop for the whole hero */}
             <div className="absolute inset-0 z-0 hidden lg:block">
-                {/* Physics Badge takes full height of the section */}
-                <PhysicsBadge className="w-full h-full" anchorX={4} />
+                {/* Physics Badge loads only on desktop after interaction so it doesn't block initial render */}
+                {showBadge && <PhysicsBadge className="w-full h-full" anchorX={4} />}
 
                 {/* Gradient fades to ensure text readability on the left */}
                 <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent pointer-events-none" />
@@ -30,7 +45,7 @@ export function HeroSection() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
                         {/* Left Column: Text & Bio */}
-                        <div className="space-y-8 animate-in fade-in slide-in-from-left-4 duration-1000 pointer-events-auto">
+                        <div className="space-y-8 pointer-events-auto">
                             <div className="space-y-2">
                                 <h1 className="text-5xl font-extrabold tracking-tight lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/90 to-primary">
                                     Nahean Fardous
@@ -42,7 +57,7 @@ export function HeroSection() {
 
                             <div className="space-y-6 text-lg leading-relaxed text-muted-foreground max-w-xl">
                                 <div className="bg-primary/5 border border-primary/20 rounded-xl p-5 mb-6 shadow-sm">
-                                    <h3 className="text-sm font-bold tracking-wider text-primary uppercase mb-2">Value Proposition</h3>
+                                    <h2 className="text-sm font-bold tracking-wider text-primary uppercase mb-2">Value Proposition</h2>
                                     <p className="text-foreground font-medium">
                                         I bridge the gap between complex biological data analysis and robust web software.
                                     </p>
@@ -67,7 +82,7 @@ export function HeroSection() {
 
                             {/* Highlights List */}
                             <div className="pt-6 space-y-4 border-t border-border/50 max-w-md">
-                                <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Highlights</h3>
+                                <h2 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Highlights</h2>
                                 <ul className="grid gap-3">
                                     <li className="flex items-center text-sm text-muted-foreground">
                                         <Award className="mr-3 h-4 w-4 text-primary" />

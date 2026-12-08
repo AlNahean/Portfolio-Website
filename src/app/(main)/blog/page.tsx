@@ -8,10 +8,25 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
+import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
     title: "Blog | Resources and Insights",
     description: "The latest industry news, interviews, technologies, and resources.",
+    alternates: {
+        canonical: "/blog",
+    },
+    openGraph: {
+        title: "Blog | Resources and Insights",
+        description: "The latest industry news, interviews, technologies, and resources.",
+        url: "/blog",
+        type: "website",
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Blog | Resources and Insights",
+        description: "The latest industry news, interviews, technologies, and resources.",
+    },
 };
 
 export default function BlogPage() {
@@ -23,8 +38,25 @@ export default function BlogPage() {
     const heroPost = posts[0];
     const recentPosts = posts.slice(1);
 
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        name: "Blog | Resources and Insights",
+        description: "The latest industry news, interviews, technologies, and resources.",
+        url: `${siteConfig.url}/blog`,
+        author: {
+            "@type": "Person",
+            name: siteConfig.author.name,
+            url: siteConfig.url,
+        },
+    };
+
     return (
         <div className="flex min-h-screen flex-col bg-background">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <SiteHeader />
             <main className="flex-1 container py-12">
                 {/* Header */}
@@ -47,6 +79,8 @@ export default function BlogPage() {
                                     src={heroPost.data.image}
                                     alt={heroPost.data.title}
                                     fill
+                                    priority
+                                    sizes="(max-width: 1280px) 100vw, 1280px"
                                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
                             )}
@@ -98,6 +132,7 @@ export default function BlogPage() {
                                         src={post.data.image}
                                         alt={post.data.title}
                                         fill
+                                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                                     />
                                 )}

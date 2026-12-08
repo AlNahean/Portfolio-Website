@@ -64,22 +64,22 @@ export function PeopleSection() {
                         <div className="flex items-center justify-between">
                             <div className="flex gap-2">
                                 {person.data.linkedin && (
-                                    <a href={person.data.linkedin} target="_blank" rel="noreferrer" className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
+                                    <a href={person.data.linkedin} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on LinkedIn`} className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
                                         <Linkedin className="size-4" />
                                     </a>
                                 )}
                                 {person.data.twitter && (
-                                    <a href={`https://twitter.com/${person.data.twitter.replace('@', '')}`} target="_blank" rel="noreferrer" className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
+                                    <a href={`https://twitter.com/${person.data.twitter.replace('@', '')}`} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on X (Twitter)`} className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
                                         <Twitter className="size-4" />
                                     </a>
                                 )}
                                 {person.data.github && (
-                                    <a href={person.data.github} target="_blank" rel="noreferrer" className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
+                                    <a href={person.data.github} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on GitHub`} className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
                                         <Github className="size-4" />
                                     </a>
                                 )}
                                 {person.data.website && (
-                                    <a href={person.data.website} target="_blank" rel="noreferrer" className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
+                                    <a href={person.data.website} target="_blank" rel="noreferrer" aria-label={`${person.data.title} website`} className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
                                         <Globe className="size-4" />
                                     </a>
                                 )}

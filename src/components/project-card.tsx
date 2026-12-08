@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, Play } from "lucide-react";
@@ -55,11 +56,12 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
                         }`}
                 >
                     {project.image ? (
-                        <img
+                        <Image
                             src={project.image}
                             alt={project.title}
-                            className="h-full w-full object-cover"
-                            loading="lazy"
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            className="object-cover"
                         />
                     ) : (
                         <Icons.logo className="h-12 w-12 text-muted-foreground/20" />
@@ -97,9 +99,9 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
             <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="mb-2">
                     <Link href={project.url}>
-                        <h3 className="font-bold text-xl tracking-tight group-hover:text-primary transition-colors">
+                        <h2 className="font-bold text-xl tracking-tight group-hover:text-primary transition-colors">
                             {project.title}
-                        </h3>
+                        </h2>
                     </Link>
                 </div>
 

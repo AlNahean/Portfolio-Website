@@ -1,38 +1,39 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import {
     Search, Hexagon, AlignLeft, Calculator,
     LineChart, Table, AlignCenter, Network, FileCode
 } from "lucide-react";
 
-// Import the functional components we built in the previous phases
-import FastaFormatter from "@/app/(main)/biotoolbox/_components/fasta-formatter";
 import SequenceDashboard from "@/app/(main)/biotoolbox/_components/sequence-dashboard";
-import SequenceViewer from "@/app/(main)/biotoolbox/_components/sequence-viewer";
-import PairwiseAlignment from "@/app/(main)/biotoolbox/_components/pairwise-alignment";
-import VcfViewer from "@/app/(main)/biotoolbox/_components/vcf-viewer";
-import VolcanoPlot from "@/app/(main)/biotoolbox/_components/volcano-plot";
-import NetworkBuilder from "@/app/(main)/biotoolbox/_components/network-builder";
-import Protein3D from "@/app/(main)/biotoolbox/_components/protein-3d";
-import GenomeBrowser from "@/app/(main)/biotoolbox/_components/genome-browser";
+
+const SequenceViewer = dynamic(() => import("@/app/(main)/biotoolbox/_components/sequence-viewer"), { ssr: false });
+const FastaFormatter = dynamic(() => import("@/app/(main)/biotoolbox/_components/fasta-formatter"), { ssr: false });
+const VcfViewer = dynamic(() => import("@/app/(main)/biotoolbox/_components/vcf-viewer"), { ssr: false });
+const PairwiseAlignment = dynamic(() => import("@/app/(main)/biotoolbox/_components/pairwise-alignment"), { ssr: false });
+const VolcanoPlot = dynamic(() => import("@/app/(main)/biotoolbox/_components/volcano-plot"), { ssr: false });
+const Protein3D = dynamic(() => import("@/app/(main)/biotoolbox/_components/protein-3d"), { ssr: false });
+const GenomeBrowser = dynamic(() => import("@/app/(main)/biotoolbox/_components/genome-browser"), { ssr: false });
+const NetworkBuilder = dynamic(() => import("@/app/(main)/biotoolbox/_components/network-builder"), { ssr: false });
 
 // Notice: AlphaFold Colab is hidden as requested
 const TOOLS = [
-    { id: "dashboard", name: "Sequence Dashboard", icon: Calculator, component: <SequenceDashboard /> },
-    { id: "viewer", name: "Sequence Viewer", icon: AlignLeft, component: <SequenceViewer /> },
-    { id: "formatter", name: "FASTA Formatter", icon: FileCode, component: <FastaFormatter /> },
-    { id: "vcf-viewer", name: "VCF Viewer", icon: Table, component: <VcfViewer /> },
-    { id: "alignment", name: "Pairwise Alignment", icon: AlignCenter, component: <PairwiseAlignment /> },
-    { id: "volcano", name: "Volcano Plot", icon: LineChart, component: <VolcanoPlot /> },
-    { id: "structure", name: "3D Protein Structure", icon: Hexagon, component: <Protein3D /> },
-    { id: "genome", name: "Genome Browser", icon: Search, component: <GenomeBrowser /> },
-    { id: "network", name: "Network Builder", icon: Network, component: <NetworkBuilder /> },
+    { id: "dashboard", name: "Sequence Dashboard", icon: Calculator, Component: SequenceDashboard },
+    { id: "viewer", name: "Sequence Viewer", icon: AlignLeft, Component: SequenceViewer },
+    { id: "formatter", name: "FASTA Formatter", icon: FileCode, Component: FastaFormatter },
+    { id: "vcf-viewer", name: "VCF Viewer", icon: Table, Component: VcfViewer },
+    { id: "alignment", name: "Pairwise Alignment", icon: AlignCenter, Component: PairwiseAlignment },
+    { id: "volcano", name: "Volcano Plot", icon: LineChart, Component: VolcanoPlot },
+    { id: "structure", name: "3D Protein Structure", icon: Hexagon, Component: Protein3D },
+    { id: "genome", name: "Genome Browser", icon: Search, Component: GenomeBrowser },
+    { id: "network", name: "Network Builder", icon: Network, Component: NetworkBuilder },
 ];
 
 export function BioToolboxSection() {
     const [activeTool, setActiveTool] = useState(TOOLS[0].id);
-    const ActiveComponent = TOOLS.find((t) => t.id === activeTool)?.component;
+    const ActiveComponent = TOOLS.find((t) => t.id === activeTool)?.Component ?? SequenceDashboard;
 
     return (
         <section id="biotoolbox" className="py-24 container-wrapper 3xl:fixed:px-0 px-6 scroll-mt-16">
@@ -74,7 +75,7 @@ export function BioToolboxSection() {
 
                     {/* Main Content Area */}
                     <div className="flex-1 bg-card border rounded-2xl p-4 md:p-6 overflow-y-auto shadow-sm relative min-h-[60vh] md:min-h-0">
-                        {ActiveComponent}
+                        <ActiveComponent />
                     </div>
 
                 </div>

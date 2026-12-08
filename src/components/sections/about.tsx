@@ -1,10 +1,35 @@
 "use client"
 
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { Badge } from "@/components/ui/badge";
-import { Briefcase, Code2, MapPin, ArrowUpRight } from "lucide-react";
-import { Map, MapMarker, MarkerContent } from "@/components/ui/map";
+import { Briefcase, Code2, ArrowUpRight } from "lucide-react";
+
+const AboutLocationMap = dynamic(() => import("./about-location-map"), {
+    ssr: false,
+});
 
 export function AboutSection() {
+    const mapContainerRef = useRef<HTMLDivElement>(null);
+    const [showMap, setShowMap] = useState(false);
+
+    useEffect(() => {
+        const el = mapContainerRef.current;
+        if (!el) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setShowMap(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: "200px" }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <section id="about" className="container-wrapper 3xl:fixed:px-0 px-6 py-24">
             <div className="3xl:fixed:container max-w-8xl mx-auto">
@@ -45,25 +70,13 @@ export function AboutSection() {
                     </div>
 
                     {/* Location Card with Map */}
-                    <div className="rounded-2xl border bg-zinc-900 text-white p-0 flex flex-col items-center justify-center text-center relative overflow-hidden group cursor-pointer hover:border-zinc-700 transition-colors duration-500">
+                    <div
+                        ref={mapContainerRef}
+                        className="rounded-2xl border bg-zinc-900 text-white p-0 flex flex-col items-center justify-center text-center relative overflow-hidden group cursor-pointer hover:border-zinc-700 transition-colors duration-500"
+                    >
                         {/* Map Container scaling on hover for depth */}
                         <div className="absolute inset-0 z-0 scale-100 group-hover:scale-110 transition-transform duration-700 ease-in-out">
-                            <Map
-                                zoom={11}
-                                center={[90.4125, 24.7471]}
-                                className="grayscale contrast-[1.2] brightness-[0.7] opacity-60 group-hover:opacity-90 transition-opacity duration-500"
-                                interactive={false}
-                            >
-                                <MapMarker longitude={90.4125} latitude={24.7471}>
-                                    <MarkerContent>
-                                        <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-white/10 ring-8 ring-white/5 transition-transform duration-500 group-hover:-translate-y-2">
-                                            <MapPin className="size-6 text-white" />
-                                            {/* Pulse effect rings */}
-                                            <div className="absolute inset-0 rounded-full animate-ping opacity-20 bg-white"></div>
-                                        </div>
-                                    </MarkerContent>
-                                </MapMarker>
-                            </Map>
+                            {showMap && <AboutLocationMap />}
                         </div>
 
                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent z-10 pointer-events-none transition-opacity duration-500 group-hover:opacity-80" />
@@ -86,13 +99,13 @@ export function AboutSection() {
                         <div className="flex justify-between items-start">
                             {/* Briefcase wave/bounce animation on hover */}
                             <Briefcase className="size-6 text-green-600 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-12" />
-                            <Badge className="bg-green-600 hover:bg-green-700 font-medium transition-transform duration-300 group-hover:scale-105 shadow-sm">
+                            <Badge className="bg-green-700 text-white hover:bg-green-800 font-medium transition-transform duration-300 group-hover:scale-105 shadow-sm">
                                 Active
                             </Badge>
                         </div>
                         <div className="transition-transform duration-500 ease-out group-hover:-translate-y-1 mt-6">
-                            <h3 className="font-bold text-lg text-green-700 dark:text-green-400">Open for Work</h3>
-                            <p className="text-sm text-green-600/80 dark:text-green-500/80">Full-time or Contract</p>
+                            <h3 className="font-bold text-lg text-green-800 dark:text-green-400">Open for Work</h3>
+                            <p className="text-sm text-green-800/90 dark:text-green-400/90">Full-time or Contract</p>
                         </div>
                     </div>
 

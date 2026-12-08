@@ -7,7 +7,7 @@ difficulty: "advanced"
 
 **Contextual Chunk Headers** (CCH) is a high-performance technique pioneered by Anthropic to solve the problem of "Lost Context." When a document is split into 100 chunks, a chunk in the middle (e.g., "The algorithm remains stable under high load") loses the fact that "The algorithm" refers to the "Phoenix v2 Consensus Protocol." By prepending document-level metadata to every chunk, we restore semantic integrity to every vector in our store.
 
-### Engineering Trade-offs
+## Engineering Trade-offs
 
 | Feature | Technical Impact |
 | :--- | :--- |

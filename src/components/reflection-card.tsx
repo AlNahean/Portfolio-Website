@@ -4,9 +4,9 @@ import { Send } from "lucide-react";
 // Helper to determine the category color
 function getCategoryColor(category: string) {
     switch (category.toLowerCase()) {
-        case "philosophy": return "text-blue-500";
-        case "mentorship": return "text-purple-500";
-        case "daily life": return "text-orange-500";
+        case "philosophy": return "text-blue-700 dark:text-blue-400";
+        case "mentorship": return "text-purple-700 dark:text-purple-400";
+        case "daily life": return "text-orange-700 dark:text-orange-400";
         default: return "text-primary";
     }
 }
@@ -45,7 +45,7 @@ export function ReflectionCard({ note }: { note: any }) {
 
             {/* Bottom Row: Date & Icon */}
             <div className="flex justify-between items-end mt-12">
-                <div className="flex items-center gap-4 text-xs font-bold text-muted-foreground/60 tracking-widest">
+                <div className="flex items-center gap-4 text-xs font-bold text-muted-foreground tracking-widest">
                     <div className="w-6 h-[1px] bg-border" />
                     {formatMonthYear(note.data.date)}
                 </div>

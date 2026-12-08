@@ -1,12 +1,17 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Terminal, Globe, Code2, BrainCircuit, PenTool } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { BookingCalendar } from "@/components/booking-calendar";
+
+const BookingCalendar = dynamic(
+    () => import("@/components/booking-calendar").then((m) => m.BookingCalendar),
+    { ssr: false }
+);
 
 // ----------------------------------------------------------------------
 // Reusable Framer Motion Arrow Icon
@@ -88,8 +93,9 @@ export function MicroCardsSection() {
                                                 }}
                                                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
                                                 className="absolute -top-1 left-0 h-[270px] w-[180px] rounded-lg object-cover shadow-xl grayscale-[0.2]"
-                                                src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=400&auto=format&fit=crop"
+                                                src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=360&auto=format&fit=crop"
                                                 alt="A headshot"
+                                                loading="lazy"
                                             />
                                         </div>
                                     </div>
@@ -246,7 +252,7 @@ export function MicroCardsSection() {
                         <div className="md:col-span-12 lg:col-span-7 lg:row-span-5">
                             <Dialog>
                                 <DialogTrigger asChild>
-                                    <div className="block outline-none h-full cursor-pointer">
+                                    <button type="button" className="block w-full text-left outline-none h-full cursor-pointer">
                                         <motion.div
                                             initial="initial"
                                             whileHover="hover"
@@ -281,12 +287,12 @@ export function MicroCardsSection() {
                                                                 <div className="flex items-center space-x-2">
                                                                     <p className="text-sm text-foreground font-semibold">January, 2026</p>
                                                                     <span className="h-1 w-1 rounded-full bg-muted-foreground/50">&nbsp;</span>
-                                                                    <p className="text-xs text-muted-foreground">30 min call</p>
+                                                                    <p className="text-xs text-foreground/75">30 min call</p>
                                                                 </div>
 
                                                                 <div className="mt-4 grid grid-cols-7 grid-rows-5 gap-2 px-4">
                                                                     {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map(day => (
-                                                                        <div key={day} className="col-span-1 row-span-1 flex h-8 w-8 items-center justify-center text-muted-foreground">
+                                                                        <div key={day} className="col-span-1 row-span-1 flex h-8 w-8 items-center justify-center text-foreground/75">
                                                                             <span className="font-semibold text-[10px]">{day}</span>
                                                                         </div>
                                                                     ))}
@@ -300,7 +306,7 @@ export function MicroCardsSection() {
                                                                                     "col-span-1 row-span-1 flex h-8 w-8 items-center justify-center rounded transition-colors text-sm font-medium",
                                                                                     isAvailable
                                                                                         ? "bg-background shadow-sm border border-border text-foreground group-hover:bg-purple-500 group-hover:text-white group-hover:border-transparent cursor-pointer"
-                                                                                        : "text-muted-foreground/40"
+                                                                                        : "text-foreground/70"
                                                                                 )}
                                                                             >
                                                                                 <span>{date}</span>
@@ -314,7 +320,7 @@ export function MicroCardsSection() {
                                                 </div>
                                             </div>
                                         </motion.div>
-                                    </div>
+                                    </button>
                                 </DialogTrigger>
                                 <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none shadow-none md:max-w-4xl max-h-[90vh] overflow-y-auto no-scrollbar">
                                     <DialogTitle className="sr-only">Book a Call</DialogTitle>

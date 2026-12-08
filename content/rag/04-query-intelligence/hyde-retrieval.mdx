@@ -7,7 +7,7 @@ difficulty: "advanced"
 
 **HyDE** (Hypothetical Document Embeddings) is a high-recall retrieval technique that solves the "Asymmetric Query Gap." In a standard RAG system, we compare a short user query (e.g., "What's the protocol?") to a long document chunk (e.g., a 1000-character technical spec). HyDE bridges this gap by first generating a **hypothetical, synthetic answer** and then using the vector of that answer to search for similar documents. We are essentially matching "document-to-document" rather than "query-to-document."
 
-### Engineering Trade-offs
+## Engineering Trade-offs
 
 | Feature | Technical Impact |
 | :--- | :--- |
