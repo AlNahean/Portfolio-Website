@@ -69,7 +69,7 @@ export function CaseStudiesClient({ allStudies }: { allStudies: Study[] }) {
                         {/* Content side */}
                         <div className={`flex flex-col flex-1 ${project.wide ? 'lg:w-1/2' : ''}`}>
                             <div className="flex justify-between items-start mb-8">
-                                <div className={`size-14 rounded-2xl border flex items-center justify-center bg-muted`}>
+                                <div className={`size-14 rounded-2xl border-2 border-secondary flex items-center justify-center bg-muted`}>
                                     <Network className="size-6 text-foreground" />
                                 </div>
                                 <div className="flex flex-wrap gap-2 justify-end max-w-[60%]">
@@ -113,7 +113,7 @@ export function CaseStudiesClient({ allStudies }: { allStudies: Study[] }) {
                                     <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#888_1px,transparent_1px)][background-size:16px_16px]"></div>
                                 )}
 
-                                <div className="absolute top-4 right-4 size-8 rounded-full bg-background border flex items-center justify-center text-muted-foreground">
+                                <div className="absolute top-4 right-4 size-8 rounded-full bg-background border-2 border-secondary flex items-center justify-center text-muted-foreground">
                                     <Sparkles className="size-4" />
                                 </div>
                             </div>

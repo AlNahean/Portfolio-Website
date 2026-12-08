@@ -36,7 +36,7 @@ export function ExperienceSection() {
                                 <div className="absolute left-0 md:left-[50%] top-0 md:top-1/2 -translate-y-1/2 -translate-x-[5px] md:-translate-x-1/2 h-3 w-3 rounded-full border-2 border-primary bg-background z-10"></div>
 
                                 <div className="md:w-1/2">
-                                    <div className="bg-card border rounded-xl p-6 shadow-sm">
+                                    <div className="bg-muted/20 hover:bg-card transition-colors border-2 border-secondary rounded-3xl p-6 shadow-sm">
                                         <div className="flex justify-between items-start mb-2 md:hidden">
                                             <span className="text-xs font-mono text-muted-foreground bg-muted px-2 py-1 rounded">{item.date}</span>
                                         </div>

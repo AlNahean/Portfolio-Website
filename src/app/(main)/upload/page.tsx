@@ -57,7 +57,7 @@ export default async function UploadPage() {
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                         {files.map((file) => (
-                            <Card key={file.key} className="group overflow-hidden transition-all hover:shadow-md border-muted">
+                            <Card key={file.key} className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors group overflow-hidden transition-all hover:shadow-md border-muted">
                                 {/* Image Preview Area */}
                                 <div className="relative aspect-square bg-secondary/30 flex items-center justify-center overflow-hidden">
                                     {file.name.match(/\.(jpg|jpeg|png|gif|webp)$/i) ? (

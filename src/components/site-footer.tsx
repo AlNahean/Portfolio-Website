@@ -13,7 +13,7 @@ export function SiteFooter() {
                         {/* Column 1: Brand & Intro */}
                         <div className="md:col-span-2 space-y-6">
                             <Link href="/" className="flex items-center gap-3 w-fit group">
-                                <div className="bg-muted/50 p-2 rounded-lg border border-border group-hover:border-primary/50 transition-colors">
+                                <div className="bg-muted/50 p-2 rounded-xl border-2 border-secondary group-hover:border-secondary/80 transition-colors">
                                     <Icons.logo className="size-5 text-primary" />
                                 </div>
                                 <span className="font-bold text-xl tracking-tight">{siteConfig.author.name}</span>

@@ -28,7 +28,7 @@ export default function FastaFormatter() {
         <p className="text-muted-foreground text-sm">Formats messy sequence strings into standard 60-character per line FASTA format.</p>
       </div>
 
-      <Card className="p-6 space-y-4">
+      <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors p-6 space-y-4">
         <div className="space-y-2">
           <label className="text-xs font-bold text-primary uppercase tracking-wider">Input Messy Sequence</label>
           <Textarea 

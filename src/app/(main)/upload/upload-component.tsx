@@ -10,7 +10,7 @@ export function UploadComponent() {
     const router = useRouter();
 
     return (
-        <Card className="border-dashed border-2 bg-muted/20">
+        <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors border-dashed border-2 bg-muted/20">
             <CardContent className="p-6">
                 <UploadDropzone
                     endpoint="imageUploader"

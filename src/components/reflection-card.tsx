@@ -49,7 +49,7 @@ export function ReflectionCard({ note }: { note: any }) {
                     <div className="w-6 h-[1px] bg-border" />
                     {formatMonthYear(note.data.date)}
                 </div>
-                <div className="size-10 rounded-full border border-border bg-muted flex items-center justify-center text-muted-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300 group-hover:-rotate-12">
+                <div className="size-10 rounded-full border-2 border-secondary bg-muted flex items-center justify-center text-muted-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300 group-hover:-rotate-12">
                     <Send className="size-4" />
                 </div>
             </div>

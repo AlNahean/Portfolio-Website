@@ -47,7 +47,7 @@ export default async function CaseStudySinglePage({ params }: { params: Promise<
                     </div>
                 </div>
 
-                <div className="relative aspect-video w-full overflow-hidden rounded-3xl border bg-muted mb-16 shadow-xl">
+                <div className="relative aspect-video w-full overflow-hidden rounded-3xl border-2 border-secondary bg-muted mb-16 shadow-xl">
                     <Image src={(page.data as any).image} alt={page.data.title} fill className="object-cover" priority />
                 </div>
 

@@ -131,7 +131,7 @@ export default function VcfViewer() {
       <div className="flex-1 flex flex-col lg:flex-row gap-4 overflow-hidden">
         
         {/* Table Area */}
-        <Card className="flex-1 overflow-hidden flex flex-col relative border-border shadow-sm min-h-[300px] lg:min-h-0">
+        <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors flex-1 overflow-hidden flex flex-col relative border-border shadow-sm min-h-[300px] lg:min-h-0">
           {isLoading && (
             <div className="absolute inset-0 z-50 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center">
               <Loader2 className="size-8 text-primary animate-spin mb-4" />
@@ -198,7 +198,7 @@ export default function VcfViewer() {
         </Card>
 
         {/* Detail Panel - Allow it to sit at bottom of scroll on mobile */}
-        <Card className="w-full lg:w-80 shrink-0 p-4 bg-zinc-950 flex flex-col h-[250px] lg:h-auto overflow-hidden">
+        <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors w-full lg:w-80 shrink-0 p-4 bg-zinc-950 flex flex-col h-[250px] lg:h-auto overflow-hidden">
           <h3 className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary mb-3 shrink-0">Variant Details</h3>
           <div className="flex-1 overflow-auto font-mono text-xs text-zinc-300 whitespace-pre-wrap break-all custom-scrollbar pr-2">
             {selectedVariant ? (

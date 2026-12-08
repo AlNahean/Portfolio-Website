@@ -56,7 +56,7 @@ export default function Protein3D() {
       </div>
 
       {/* Set a min-height for mobile so the canvas doesn't crush */}
-      <Card className="flex-1 min-h-[400px] md:min-h-[500px] relative overflow-hidden bg-gradient-to-b from-zinc-900 to-zinc-950 border-border">
+      <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors flex-1 min-h-[400px] md:min-h-[500px] relative overflow-hidden bg-gradient-to-b from-zinc-900 to-zinc-950 border-border">
         {/* Anchor div for 3Dmol */}
         <div ref={containerRef} className="absolute inset-0 w-full h-full z-10 cursor-move" />
         

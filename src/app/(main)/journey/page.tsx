@@ -142,7 +142,7 @@ export default function JourneyPage() {
                                         )}
 
                                         {item.image && (
-                                            <div className="mt-2 overflow-hidden rounded-xl border bg-muted shadow-sm">
+                                            <div className="mt-2 overflow-hidden rounded-3xl border-2 border-secondary bg-muted shadow-sm">
                                                 <div className="relative aspect-[16/9] md:aspect-[2/1]">
                                                     <Image
                                                         src={item.image}

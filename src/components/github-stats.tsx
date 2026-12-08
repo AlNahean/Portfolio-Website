@@ -58,19 +58,19 @@ export async function GithubStatsSection() {
                     {/* Right Side: Stats Grid */}
                     <div className="grid grid-cols-2 gap-4">
                         {/* Repo Count */}
-                        <div className="bg-muted/40 dark:bg-zinc-900/50 p-6 rounded-2xl border border-border dark:border-zinc-800 backdrop-blur-sm">
+                        <div className="bg-muted/40 dark:bg-zinc-900/50 p-6 rounded-2xl border-2 border-secondary backdrop-blur-sm">
                             <div className="text-4xl font-bold mb-1 tabular-nums">{stats.repos}+</div>
                             <div className="text-sm text-muted-foreground font-medium">Public Repos</div>
                         </div>
 
                         {/* Contribution Count */}
-                        <div className="bg-muted/40 dark:bg-zinc-900/50 p-6 rounded-2xl border border-border dark:border-zinc-800 backdrop-blur-sm">
+                        <div className="bg-muted/40 dark:bg-zinc-900/50 p-6 rounded-2xl border-2 border-secondary backdrop-blur-sm">
                             <div className="text-4xl font-bold mb-1 tabular-nums">{stats.contributions}+</div>
                             <div className="text-sm text-muted-foreground font-medium">Contributions (Year)</div>
                         </div>
 
                         {/* Latest Commit Status */}
-                        <div className="bg-muted/40 dark:bg-zinc-900/50 p-6 rounded-2xl border border-border dark:border-zinc-800 backdrop-blur-sm col-span-2 group">
+                        <div className="bg-muted/40 dark:bg-zinc-900/50 p-6 rounded-2xl border-2 border-secondary backdrop-blur-sm col-span-2 group">
                             <div className="flex items-center gap-4 mb-4">
                                 <div className="size-10 rounded-full bg-green-500/10 dark:bg-green-500/20 flex items-center justify-center text-green-600 dark:text-green-500 relative">
                                     <CheckCircle2 className="size-5 relative z-10" />

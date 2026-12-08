@@ -63,7 +63,7 @@ export function RepositoriesSection() {
                             Open-source implementations, research code, and tools for the bioinformatics community.
                         </p>
                     </div>
-                    <div className="p-3 rounded-2xl bg-card border shadow-sm">
+                    <div className="p-3 rounded-xl bg-muted/20 border-2 border-secondary shadow-sm">
                         <Icons.gitHub className="size-6" />
                     </div>
                 </div>

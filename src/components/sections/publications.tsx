@@ -76,7 +76,7 @@ export function PublicationsSection() {
                             {/* Links */}
                             <div className="flex flex-wrap gap-2 shrink-0">
                                 {Object.entries(pub.links).map(([key, link]) => (
-                                    <Button key={key} variant="outline" size="sm" className="rounded-full text-xs h-8 border-border hover:bg-muted font-semibold" asChild>
+                                    <Button key={key} variant="outline" size="sm" className="rounded-full text-xs h-8 border-2 border-secondary hover:border-secondary/80 hover:bg-muted font-semibold" asChild>
                                         <a href={link} target="_blank">
                                             {key === 'code' ? <Github className="mr-2 size-3" /> : <FileText className="mr-2 size-3" />}
                                             {key.toUpperCase()}

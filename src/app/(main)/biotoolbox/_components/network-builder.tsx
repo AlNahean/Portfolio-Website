@@ -60,7 +60,7 @@ export default function NetworkBuilder() {
       </div>
 
       <div className="flex-1 flex flex-col md:flex-row gap-4 overflow-hidden">
-        <Card className="w-full md:w-80 shrink-0 p-4 flex flex-col gap-4 bg-muted/20">
+        <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors w-full md:w-80 shrink-0 p-4 flex flex-col gap-4 bg-muted/20">
           <div className="flex justify-between items-center">
             <h3 className="text-xs font-bold uppercase tracking-widest text-primary">Interaction List</h3>
           </div>
@@ -87,7 +87,7 @@ export default function NetworkBuilder() {
         </Card>
 
         {/* Enforce min-height for cytoscape on mobile */}
-        <Card className="flex-1 p-2 relative bg-zinc-950 overflow-hidden min-h-[350px] md:min-h-0">
+        <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors flex-1 p-2 relative bg-zinc-950 overflow-hidden min-h-[350px] md:min-h-0">
           {mounted && (
             <CytoscapeComponent 
               key={`${rawData}-${layoutName}`} // <-- MAGIC FIX: Forces clean remount, stops the 'notify' crash!

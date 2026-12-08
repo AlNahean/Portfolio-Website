@@ -71,7 +71,7 @@ export default async function ProjectSinglePage({
                 </div>
 
                 {/* Hero Image / Video */}
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl border bg-muted mb-12 shadow-lg">
+                <div className="relative aspect-video w-full overflow-hidden rounded-3xl border-2 border-secondary bg-muted mb-12 shadow-lg">
                     {page.data.video && !page.data.video.includes("Placeholder") ? (
                         <video src={page.data.video} autoPlay muted loop playsInline className="w-full h-full object-cover" />
                     ) : (

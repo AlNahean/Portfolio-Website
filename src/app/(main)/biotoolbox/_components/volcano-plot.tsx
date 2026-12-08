@@ -83,7 +83,7 @@ export default function VolcanoPlot() {
 
       <div className="flex-1 flex flex-col md:flex-row gap-4 overflow-hidden">
         {/* Left Controls */}
-        <Card className="w-full md:w-80 shrink-0 p-4 flex flex-col gap-4 bg-muted/20">
+        <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors w-full md:w-80 shrink-0 p-4 flex flex-col gap-4 bg-muted/20">
           <div className="flex justify-between items-center">
             <h3 className="text-xs font-bold uppercase tracking-widest text-primary">Data Input</h3>
             <Button variant="ghost" size="sm" className="h-6 text-[10px]" onClick={() => setRawData(DEMO_DATA)}>Load Demo</Button>
@@ -111,7 +111,7 @@ export default function VolcanoPlot() {
         </Card>
 
         {/* Right Plot Area: Enforce min-height on mobile */}
-        <Card className="flex-1 flex items-center justify-center p-2 relative bg-background shadow-inner min-h-[350px] md:min-h-0">
+        <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors flex-1 flex items-center justify-center p-2 relative bg-background shadow-inner min-h-[350px] md:min-h-0">
           {plotData && (
             <Plot
               data={plotData as any}

@@ -155,7 +155,7 @@ export default function PairwiseAlignment() {
         <p className="text-muted-foreground text-sm">Dynamic programming algorithms for DNA/RNA sequence matching.</p>
       </div>
 
-      <Card className="p-4 md:p-6">
+      <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors p-4 md:p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <div className="space-y-2">
             <label className="text-xs font-bold text-primary uppercase tracking-wider">Sequence A (Vertical)</label>

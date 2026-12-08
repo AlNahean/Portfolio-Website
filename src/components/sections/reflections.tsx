@@ -28,7 +28,7 @@ export function ReflectionsSection() {
                                 Personal musings on bioinformatics, philosophy, and the journey of a lifelong learner in the age of rapid technological shifts.
                             </p>
                         </div>
-                        <Button variant="outline" className="rounded-full px-6 border-border text-foreground hover:bg-muted transition-colors bg-transparent" asChild>
+                        <Button variant="outline" className="rounded-full px-6 border-2 border-secondary hover:border-secondary/80 text-foreground hover:bg-muted transition-colors bg-transparent" asChild>
                             <Link href="/reflections">
                                 View All Notes <ArrowUpRight className="ml-2 h-4 w-4" />
                             </Link>

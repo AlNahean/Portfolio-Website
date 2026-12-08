@@ -102,7 +102,7 @@ export default function GenomeBrowser() {
         </div>
       </div>
 
-      <Card className="flex-1 relative overflow-hidden bg-white text-black border-border min-h-[400px] md:min-h-[500px] p-2">
+      <Card className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors flex-1 relative overflow-hidden bg-white text-black border-border min-h-[400px] md:min-h-[500px] p-2">
         {/* Anchor div for IGV */}
         <div ref={containerRef} className="w-full h-full relative z-10 overflow-auto" />
         

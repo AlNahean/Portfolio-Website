@@ -79,7 +79,7 @@ export default function ChangelogPage() {
 
                                 {/* Optional Image Block */}
                                 {item.image && (
-                                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border bg-muted shadow-sm mt-2 max-w-3xl">
+                                    <div className="relative aspect-video w-full overflow-hidden rounded-3xl border-2 border-secondary bg-muted shadow-sm mt-2 max-w-3xl">
                                         <Image
                                             src={item.image}
                                             alt={`Preview for ${item.version}`}

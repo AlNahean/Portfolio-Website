@@ -12,7 +12,7 @@ export function OpenAuthorsProfileCta({ className, authors =[] }: React.Componen
         return (
             <div
                 className={cn(
-                    "group bg-card text-card-foreground relative flex flex-col gap-3 rounded-lg border p-4 text-sm",
+                    "group bg-muted/20 hover:bg-card transition-colors text-card-foreground relative flex flex-col gap-3 rounded-3xl border-2 border-secondary p-4 text-sm",
                     className
                 )}
             >
@@ -23,25 +23,25 @@ export function OpenAuthorsProfileCta({ className, authors =[] }: React.Componen
                     Have questions or suggestions? Feel free to reach out.
                 </div>
                 <div className="mt-2 flex items-center gap-2">
-                    <Button asChild size="icon" variant="outline" className="h-8 w-8">
+                    <Button asChild size="icon" variant="outline" className="h-8 w-8 rounded-xl border-2 border-secondary hover:border-secondary/80">
                         <a href={siteConfig.author.links.github} target="_blank" rel="noreferrer">
                             <Icons.gitHub className="size-4" />
                             <span className="sr-only">GitHub</span>
                         </a>
                     </Button>
-                    <Button asChild size="icon" variant="outline" className="h-8 w-8">
+                    <Button asChild size="icon" variant="outline" className="h-8 w-8 rounded-xl border-2 border-secondary hover:border-secondary/80">
                         <a href={siteConfig.author.links.twitter} target="_blank" rel="noreferrer">
                             <Icons.twitter className="size-4 fill-current" />
                             <span className="sr-only">Twitter</span>
                         </a>
                     </Button>
-                    <Button asChild size="icon" variant="outline" className="h-8 w-8">
+                    <Button asChild size="icon" variant="outline" className="h-8 w-8 rounded-xl border-2 border-secondary hover:border-secondary/80">
                         <a href={siteConfig.author.links.linkedin} target="_blank" rel="noreferrer">
                             <Icons.linkedin className="size-4" />
                             <span className="sr-only">LinkedIn</span>
                         </a>
                     </Button>
-                    <Button asChild size="icon" variant="outline" className="h-8 w-8">
+                    <Button asChild size="icon" variant="outline" className="h-8 w-8 rounded-xl border-2 border-secondary hover:border-secondary/80">
                         <a href={siteConfig.author.links.facebook} target="_blank" rel="noreferrer">
                             <Icons.facebook className="size-4" />
                             <span className="sr-only">Facebook</span>
@@ -55,7 +55,7 @@ export function OpenAuthorsProfileCta({ className, authors =[] }: React.Componen
     return (
         <div className={cn("flex flex-col gap-4", className)}>
             {authors.map((author) => (
-                <div key={author.url} className="group bg-card text-card-foreground relative flex flex-col gap-3 rounded-lg border p-4 text-sm">
+                <div key={author.url} className="group bg-muted/20 hover:bg-card transition-colors text-card-foreground relative flex flex-col gap-3 rounded-3xl border-2 border-secondary p-4 text-sm">
                     <Link href={author.url} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                         {author.data.avatar ? (
                             <Image 
@@ -88,7 +88,7 @@ export function OpenAuthorsProfileCta({ className, authors =[] }: React.Componen
                     
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                         {author.data.github && (
-                            <Button asChild size="icon" variant="outline" className="h-8 w-8">
+                            <Button asChild size="icon" variant="outline" className="h-8 w-8 rounded-xl border-2 border-secondary hover:border-secondary/80">
                                 <a href={author.data.github} target="_blank" rel="noreferrer">
                                     <Icons.gitHub className="size-4" />
                                     <span className="sr-only">GitHub</span>
@@ -96,7 +96,7 @@ export function OpenAuthorsProfileCta({ className, authors =[] }: React.Componen
                             </Button>
                         )}
                         {author.data.twitter && (
-                            <Button asChild size="icon" variant="outline" className="h-8 w-8">
+                            <Button asChild size="icon" variant="outline" className="h-8 w-8 rounded-xl border-2 border-secondary hover:border-secondary/80">
                                 <a href={`https://twitter.com/${author.data.twitter.replace('@', '')}`} target="_blank" rel="noreferrer">
                                     <Icons.twitter className="size-4 fill-current" />
                                     <span className="sr-only">Twitter</span>
@@ -104,7 +104,7 @@ export function OpenAuthorsProfileCta({ className, authors =[] }: React.Componen
                             </Button>
                         )}
                         {author.data.linkedin && (
-                            <Button asChild size="icon" variant="outline" className="h-8 w-8">
+                            <Button asChild size="icon" variant="outline" className="h-8 w-8 rounded-xl border-2 border-secondary hover:border-secondary/80">
                                 <a href={author.data.linkedin} target="_blank" rel="noreferrer">
                                     <Icons.linkedin className="size-4" />
                                     <span className="sr-only">LinkedIn</span>
@@ -112,7 +112,7 @@ export function OpenAuthorsProfileCta({ className, authors =[] }: React.Componen
                             </Button>
                         )}
                         {author.data.website && (
-                            <Button asChild size="icon" variant="outline" className="h-8 w-8">
+                            <Button asChild size="icon" variant="outline" className="h-8 w-8 rounded-xl border-2 border-secondary hover:border-secondary/80">
                                 <a href={author.data.website} target="_blank" rel="noreferrer">
                                     <Globe className="size-4" />
                                     <span className="sr-only">Website</span>
