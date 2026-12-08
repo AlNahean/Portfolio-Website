@@ -20,17 +20,14 @@ export function SiteHeader() {
                         studyItems={[]}
                         className="flex lg:hidden"
                     />
-                    <Button
-                        asChild
-                        variant="ghost"
-                        size="icon"
-                        className="hidden size-8 lg:flex"
+                    <Link
+                        href="/"
+                        aria-label={siteConfig.name}
+                        className="group hidden items-center lg:flex mr-1"
                     >
-                        <Link href="/">
-                            <Icons.logo className="size-5" />
-                            <span className="sr-only">{siteConfig.name}</span>
-                        </Link>
-                    </Button>
+                        <Icons.logo className="size-7 text-foreground transition-transform duration-200 group-hover:scale-105" />
+                        <span className="sr-only">{siteConfig.name}</span>
+                    </Link>
                     <MainNav items={siteConfig.navItems} className="hidden lg:flex" />
 
                     <div className="ml-auto flex items-center gap-1 sm:gap-2">

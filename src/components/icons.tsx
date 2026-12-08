@@ -15,29 +15,21 @@ type IconProps = React.HTMLAttributes<SVGElement>
 
 export const Icons = {
     logo: (props: IconProps) => (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" {...props}>
-            <rect width="256" height="256" fill="none" />
-            <line
-                x1="208"
-                y1="128"
-                x2="128"
-                y2="208"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="32"
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            {...props}
+        >
+            <path
+                d="M8.4 4.5L4 19.5H6.5L10.9 4.5H8.4Z"
+                fill="currentColor"
             />
-            <line
-                x1="192"
-                y1="40"
-                x2="40"
-                y2="192"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="32"
+            <path
+                d="M17.5 4.5L13.1 19.5H15.6L20 4.5H17.5Z"
+                fill="currentColor"
+                fillOpacity="0.5"
             />
         </svg>
     ),
