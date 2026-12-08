@@ -40,7 +40,7 @@ export default function BioToolboxClient() {
       <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:h-[calc(100vh-180px)] min-h-[600px]">
         
         {/* Navigation: Horizontal scroll on mobile, Vertical on desktop */}
-        <div className="w-full md:w-64 bg-card border rounded-2xl p-2 md:p-4 flex flex-row md:flex-col gap-2 overflow-x-auto md:overflow-y-auto shrink-0 shadow-sm no-scrollbar">
+        <div className="w-full md:w-64 bg-muted/20 hover:bg-card transition-colors border-2 border-secondary rounded-3xl p-2 md:p-4 flex flex-row md:flex-col gap-2 overflow-x-auto md:overflow-y-auto shrink-0 shadow-sm no-scrollbar">
           <h2 className="hidden md:block text-[10px] font-bold tracking-widest uppercase text-muted-foreground mb-3 px-2 mt-2">
             BioToolbox
           </h2>
@@ -48,9 +48,9 @@ export default function BioToolboxClient() {
             <button
               key={tool.id}
               onClick={() => setActiveTool(tool.id)}
-              className={`flex items-center gap-2 md:gap-3 px-3 py-2 md:py-2.5 rounded-lg text-xs md:text-sm font-medium transition-colors text-left shrink-0 ${activeTool === tool.id
-                  ? "bg-primary/10 text-primary border-primary/20 border"
-                  : "bg-muted/30 md:bg-transparent border border-transparent hover:bg-muted text-muted-foreground hover:text-foreground"
+              className={`flex items-center gap-2 md:gap-3 px-3 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-medium transition-colors text-left shrink-0 ${activeTool === tool.id
+                  ? "bg-primary/10 text-primary border-secondary border-2"
+                  : "bg-muted/30 md:bg-transparent border-2 border-transparent hover:bg-muted text-muted-foreground hover:text-foreground"
                 }`}
             >
               <tool.icon className="size-3.5 md:size-4 shrink-0" />
@@ -60,7 +60,7 @@ export default function BioToolboxClient() {
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 bg-card border rounded-2xl p-4 md:p-6 overflow-y-auto shadow-sm relative min-h-[60vh] md:min-h-0">
+        <div className="flex-1 bg-muted/20 hover:bg-card transition-colors border-2 border-secondary rounded-3xl p-4 md:p-6 overflow-y-auto shadow-sm relative min-h-[60vh] md:min-h-0">
           <ActiveComponent />
         </div>
       </div>

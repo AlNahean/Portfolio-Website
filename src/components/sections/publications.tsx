@@ -52,7 +52,7 @@ export function PublicationsSection() {
 
                 <div className="space-y-4">
                     {PUBLICATIONS.map((pub, i) => (
-                        <div key={i} className="group border border-border bg-card/50 p-6 rounded-2xl flex flex-col md:flex-row md:items-center gap-6 hover:bg-card hover:border-primary/20 transition-all shadow-sm">
+                        <div key={i} className="group border-2 border-secondary bg-muted/20 hover:bg-card p-6 rounded-3xl flex flex-col md:flex-row md:items-center gap-6 transition-colors shadow-sm">
                             {/* Icon */}
                             <div className={`p-4 rounded-2xl shrink-0 ${pub.iconBg}`}>
                                 {pub.icon}

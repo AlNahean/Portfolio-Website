@@ -30,7 +30,7 @@ export function BlogSection() {
                             <Link
                                 key={post.url}
                                 href={post.url}
-                                className="group flex flex-col bg-card border rounded-3xl p-2 transition-all duration-300 hover:shadow-lg hover:border-primary/20"
+                                className="group flex flex-col bg-muted/20 hover:bg-card border-2 border-secondary rounded-3xl p-2 transition-colors duration-300 hover:shadow-lg"
                             >
                                 {/* Image Container */}
                                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">

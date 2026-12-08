@@ -36,7 +36,7 @@ export function AboutSection() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]">
 
                     {/* Bio Card */}
-                    <div className="md:col-span-2 row-span-2 rounded-2xl border bg-card p-8 flex flex-col justify-center relative overflow-hidden group cursor-pointer hover:border-primary/30 transition-colors duration-500">
+                    <div className="md:col-span-2 row-span-2 rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card p-8 flex flex-col justify-center relative overflow-hidden group cursor-pointer transition-colors duration-500">
                         {/* Background Decor Icon with smooth rotation/scale */}
                         <div className="absolute -top-6 -right-6 p-8 opacity-5 group-hover:opacity-10 transition-all duration-700 ease-out group-hover:scale-110 group-hover:-rotate-12 pointer-events-none">
                             <Code2 className="size-48" />
@@ -72,7 +72,7 @@ export function AboutSection() {
                     {/* Location Card with Map */}
                     <div
                         ref={mapContainerRef}
-                        className="rounded-2xl border bg-zinc-900 text-white p-0 flex flex-col items-center justify-center text-center relative overflow-hidden group cursor-pointer hover:border-zinc-700 transition-colors duration-500"
+                        className="rounded-3xl border-2 border-secondary bg-zinc-900 text-white p-0 flex flex-col items-center justify-center text-center relative overflow-hidden group cursor-pointer transition-colors duration-500"
                     >
                         {/* Map Container scaling on hover for depth */}
                         <div className="absolute inset-0 z-0 scale-100 group-hover:scale-110 transition-transform duration-700 ease-in-out">
@@ -88,7 +88,7 @@ export function AboutSection() {
                     </div>
 
                     {/* Availability Card */}
-                    <div className="rounded-2xl border bg-gradient-to-br from-green-500/10 to-emerald-500/5 p-6 flex flex-col justify-between border-green-500/20 group cursor-pointer hover:border-green-500/40 hover:from-green-500/15 hover:to-emerald-500/10 transition-all duration-500 relative overflow-hidden">
+                    <div className="rounded-3xl border-2 border-secondary bg-gradient-to-br from-green-500/10 to-emerald-500/5 hover:from-green-500/15 hover:to-emerald-500/10 p-6 flex flex-col justify-between group cursor-pointer transition-all duration-500 relative overflow-hidden">
 
                         {/* Slide-in Arrow for the small card */}
                         <div className="absolute top-6 right-6 flex h-8 w-8 items-center justify-center rounded-full bg-green-500/20 text-green-600 opacity-0 scale-75 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-100 overflow-hidden">

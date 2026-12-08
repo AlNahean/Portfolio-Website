@@ -56,7 +56,7 @@ export function HeroSection() {
                             </div>
 
                             <div className="space-y-6 text-lg leading-relaxed text-muted-foreground max-w-xl">
-                                <div className="bg-primary/5 border border-primary/20 rounded-xl p-5 mb-6 shadow-sm">
+                                <div className="bg-muted/20 hover:bg-card transition-colors border-2 border-secondary rounded-3xl p-5 mb-6 shadow-sm">
                                     <h2 className="text-sm font-bold tracking-wider text-primary uppercase mb-2">Value Proposition</h2>
                                     <p className="text-foreground font-medium">
                                         I bridge the gap between complex biological data analysis and robust web software.
@@ -73,7 +73,7 @@ export function HeroSection() {
                                         <Github className="mr-2 h-5 w-5" /> GitHub
                                     </a>
                                 </Button>
-                                <Button size="lg" variant="outline" className="h-12 px-8 rounded-full transition-transform hover:scale-105" asChild>
+                                <Button size="lg" variant="outline" className="h-12 px-8 rounded-full border-2 border-secondary hover:border-secondary/80 transition-transform hover:scale-105" asChild>
                                     <a href="https://www.linkedin.com/in/nahean-fardous-30b8a9238/" target="_blank" rel="noopener noreferrer">
                                         <Linkedin className="mr-2 h-5 w-5" /> LinkedIn
                                     </a>

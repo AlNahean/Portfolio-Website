@@ -45,7 +45,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
 
     return (
         <div
-            className="group relative flex flex-col overflow-hidden rounded-2xl border-none bg-card/40 text-card-foreground shadow-lg ring-1 ring-border/30 transition-all hover:bg-card/60 hover:shadow-xl hover:ring-border/80 h-full"
+            className="group relative flex flex-col overflow-hidden rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card text-card-foreground shadow-lg transition-colors hover:shadow-xl h-full"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
@@ -129,7 +129,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
                         </Button>
                     )}
                     {project.github && (
-                        <Button variant="outline" className="flex-1 font-semibold" asChild>
+                        <Button variant="outline" className="flex-1 rounded-xl border-2 border-secondary hover:border-secondary/80 font-semibold" asChild>
                             <a href={project.github} target="_blank" rel="noopener noreferrer">
                                 Source <Github className="ml-2 size-4" />
                             </a>

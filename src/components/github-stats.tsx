@@ -26,7 +26,7 @@ export async function GithubStatsSection() {
 
     return (
         <section className="py-24 container">
-            <div className="rounded-3xl border bg-card text-card-foreground p-8 md:p-12 overflow-hidden relative shadow-sm">
+            <div className="rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors text-card-foreground p-8 md:p-12 overflow-hidden relative shadow-sm">
 
                 {/* Background Glow - Adjusted for both modes */}
                 <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-500/10 dark:bg-blue-600/20 rounded-full blur-[100px] -mr-20 -mt-20 pointer-events-none"></div>

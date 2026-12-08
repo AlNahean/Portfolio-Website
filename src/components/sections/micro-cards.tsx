@@ -26,9 +26,9 @@ const ArrowIcon = () => (
             hover: { opacity: 1, y: -8, rotate: 0 },
         }}
         transition={{ duration: 0.3 }}
-        className="absolute bottom-4 right-4 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-900/50"
+        className="absolute bottom-4 right-4 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10"
     >
-        <svg className="h-5 w-5 text-purple-600 dark:text-purple-400" width="24" height="24" fill="none" viewBox="0 0 24 24">
+        <svg className="h-5 w-5 text-primary" width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.25 15.25V6.75H8.75"></path>
             <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 7L6.75 17.25"></path>
         </svg>
@@ -60,10 +60,10 @@ export function MicroCardsSection() {
                                 <motion.div
                                     initial="initial"
                                     whileHover="hover"
-                                    className="group relative flex flex-col rounded-[2rem] border-2 border-border bg-card p-6 overflow-hidden h-[275px] md:h-[304px] lg:h-[220px]"
+                                    className="group relative flex flex-col rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors p-6 overflow-hidden h-[275px] md:h-[304px] lg:h-[220px]"
                                 >
                                     <ArrowIcon />
-                                    <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-purple-500/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
+                                    <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
 
                                     <div className="flex h-full relative z-40">
                                         <div className="text-balance flex-1 pr-4">
@@ -75,16 +75,12 @@ export function MicroCardsSection() {
                                         </div>
                                         <div className="relative shrink-0">
                                             <div className="inline-block text-center">
-                                                <motion.div
-                                                    variants={{
-                                                        initial: { borderColor: "var(--border)" },
-                                                        hover: { borderColor: "#a855f7" }, // purple-500
-                                                    }}
-                                                    className="rounded-[20px] border p-2 transition-colors duration-500 ease-out"
+                                                <div
+                                                    className="rounded-3xl border-2 border-secondary p-2 transition-colors duration-500 ease-out"
                                                     style={{ width: "188px", height: "278px" }}
                                                 >
-                                                    <div className="grid h-full place-items-center rounded-xl border-2 border-border/50 bg-secondary shadow-[inset_0px_2px_1.5px_0px_rgba(0,0,0,0.05)] dark:shadow-[inset_0px_2px_1.5px_0px_rgba(255,255,255,0.05)]" />
-                                                </motion.div>
+                                                    <div className="grid h-full place-items-center rounded-2xl bg-secondary shadow-[inset_0px_2px_1.5px_0px_rgba(0,0,0,0.05)] dark:shadow-[inset_0px_2px_1.5px_0px_rgba(255,255,255,0.05)]" />
+                                                </div>
                                             </div>
                                             <motion.img
                                                 variants={{
@@ -109,10 +105,10 @@ export function MicroCardsSection() {
                                 <motion.div
                                     initial="initial"
                                     whileHover="hover"
-                                    className="group relative flex flex-col rounded-[2rem] border-2 border-border bg-card overflow-hidden h-[300px]"
+                                    className="group relative flex flex-col rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors overflow-hidden h-[300px]"
                                 >
                                     <ArrowIcon />
-                                    <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-purple-500/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
+                                    <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
 
                                     <div className="flex h-full flex-col relative z-20 p-6">
                                         <div className="absolute inset-y-0 left-0 z-20 w-1/3 bg-gradient-to-r from-card to-transparent group-hover:from-muted/30 transition-colors duration-300" />
@@ -129,13 +125,9 @@ export function MicroCardsSection() {
                                                 <div className="relative mt-9">
                                                     <svg className="mx-auto" width="148" height="148" viewBox="0 0 148 148" fill="none">
                                                         <rect x="16" y="16" width="116" height="116" rx="58" className="fill-muted"></rect>
-                                                        <motion.rect
-                                                            variants={{
-                                                                initial: { stroke: "var(--border)" },
-                                                                hover: { stroke: "#a855f7" }
-                                                            }}
-                                                            transition={{ duration: 0.5, delay: 0.2 }}
+                                                        <rect
                                                             x="16.75" y="16.75" width="114.5" height="114.5" rx="57.25" strokeWidth="1.5"
+                                                            className="stroke-secondary"
                                                         />
                                                     </svg>
                                                     <img
@@ -193,10 +185,10 @@ export function MicroCardsSection() {
                                 <motion.div
                                     initial="initial"
                                     whileHover="hover"
-                                    className="group relative flex flex-col rounded-[2rem] border-2 border-border bg-card p-6 overflow-hidden md:h-[304px] lg:h-[300px]"
+                                    className="group relative flex flex-col rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors p-6 overflow-hidden md:h-[304px] lg:h-[300px]"
                                 >
                                     <ArrowIcon />
-                                    <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-purple-500/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
+                                    <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
 
                                     <div className="absolute inset-y-0 left-0 z-20 w-1/5 bg-gradient-to-r from-card to-transparent group-hover:from-muted/30 transition-colors duration-300" />
                                     <div className="absolute inset-y-0 right-0 z-20 w-1/5 bg-gradient-to-l from-card to-transparent group-hover:from-muted/30 transition-colors duration-300" />
@@ -229,18 +221,14 @@ export function MicroCardsSection() {
                                                 className="inline-block text-center shrink-0"
                                             >
                                                 {/* Original precise DOM structure for the boxes */}
-                                                <motion.div
-                                                    variants={{
-                                                        initial: { borderColor: "var(--border)" },
-                                                        hover: { borderColor: "#a855f7" }
-                                                    }}
-                                                    className="rounded-[20px] border p-2 transition-colors duration-500 bg-background"
+                                                <div
+                                                    className="rounded-3xl border-2 border-secondary p-2 transition-colors duration-500 bg-background"
                                                     style={{ width: tool.size, height: tool.size }}
                                                 >
-                                                    <div className="grid h-full place-items-center rounded-xl border-2 hover:border-purple-500/50  bg-secondary shadow-[inset_0px_2px_1.5px_0px_rgba(0,0,0,0.05)] dark:shadow-[inset_0px_2px_1.5px_0px_rgba(255,255,255,0.05)]">
+                                                    <div className="grid h-full place-items-center rounded-2xl bg-secondary shadow-[inset_0px_2px_1.5px_0px_rgba(0,0,0,0.05)] dark:shadow-[inset_0px_2px_1.5px_0px_rgba(255,255,255,0.05)]">
                                                         {tool.icon}
                                                     </div>
-                                                </motion.div>
+                                                </div>
                                             </motion.div>
                                         ))}
                                     </motion.div>
@@ -256,10 +244,10 @@ export function MicroCardsSection() {
                                         <motion.div
                                             initial="initial"
                                             whileHover="hover"
-                                            className="group relative flex flex-col rounded-[2rem] border-2 border-border bg-card p-6 overflow-hidden h-[220px]"
+                                            className="group relative flex flex-col rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors p-6 overflow-hidden h-[220px]"
                                         >
                                             <ArrowIcon />
-                                            <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-purple-500/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
+                                            <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
 
                                             <div className="grid h-full grid-cols-12 gap-5 z-40">
                                                 <div className="col-span-5 text-balance md:col-span-5">
@@ -276,14 +264,10 @@ export function MicroCardsSection() {
                                                         transition={{ type: "spring", stiffness: 150, damping: 20 }}
                                                     >
                                                         {/* Original exact DOM structure for calendar */}
-                                                        <motion.div
-                                                            variants={{
-                                                                initial: { borderColor: "var(--border)" },
-                                                                hover: { borderColor: "#a855f7" }
-                                                            }}
-                                                            className="h-[278px] w-[550px] rounded-[20px] border p-2 transition-colors duration-300 bg-background"
+                                                        <div
+                                                            className="h-[278px] w-[550px] rounded-3xl border-2 border-secondary p-2 transition-colors duration-300 bg-background"
                                                         >
-                                                            <div className="h-full rounded-xl border-2 border-border/50 bg-secondary shadow-[inset_0px_2px_1.5px_0px_rgba(0,0,0,0.05)] dark:shadow-[inset_0px_2px_1.5px_0px_rgba(255,255,255,0.05)] p-3">
+                                                            <div className="h-full rounded-2xl bg-secondary shadow-[inset_0px_2px_1.5px_0px_rgba(0,0,0,0.05)] dark:shadow-[inset_0px_2px_1.5px_0px_rgba(255,255,255,0.05)] p-3">
                                                                 <div className="flex items-center space-x-2">
                                                                     <p className="text-sm text-foreground font-semibold">January, 2026</p>
                                                                     <span className="h-1 w-1 rounded-full bg-muted-foreground/50">&nbsp;</span>
@@ -305,7 +289,7 @@ export function MicroCardsSection() {
                                                                                 className={cn(
                                                                                     "col-span-1 row-span-1 flex h-8 w-8 items-center justify-center rounded transition-colors text-sm font-medium",
                                                                                     isAvailable
-                                                                                        ? "bg-background shadow-sm border border-border text-foreground group-hover:bg-purple-500 group-hover:text-white group-hover:border-transparent cursor-pointer"
+                                                                                        ? "bg-background shadow-sm border border-secondary text-foreground group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-transparent cursor-pointer"
                                                                                         : "text-foreground/70"
                                                                                 )}
                                                                             >
@@ -315,7 +299,7 @@ export function MicroCardsSection() {
                                                                     })}
                                                                 </div>
                                                             </div>
-                                                        </motion.div>
+                                                        </div>
                                                     </motion.div>
                                                 </div>
                                             </div>

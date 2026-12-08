@@ -71,7 +71,7 @@ export function RepositoriesSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                     {REPOS.map((repo, i) => (
                         <a key={i} href={`https://github.com/AlNahean/${repo.name}`} target="_blank" rel="noopener noreferrer" className="group block h-full">
-                            <div className="bg-card border rounded-2xl p-6 flex flex-col h-full hover:border-primary/40 transition-colors">
+                            <div className="bg-muted/20 hover:bg-card border-2 border-secondary rounded-3xl p-6 flex flex-col h-full transition-colors">
                                 <div className="flex justify-between items-start mb-3">
                                     <h3 className="font-bold font-mono text-sm flex items-center gap-2 group-hover:text-primary transition-colors">
                                         <BookOpen className="size-4 text-muted-foreground" />

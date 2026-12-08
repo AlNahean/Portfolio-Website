@@ -19,7 +19,7 @@ function formatMonthYear(dateString: string | Date) {
 
 export function ReflectionCard({ note }: { note: any }) {
     return (
-        <Link href={note.url} className="group flex flex-col justify-between rounded-3xl border border-border/50 bg-card p-8 hover:border-primary/20 hover:shadow-md transition-all h-full min-h-[320px]">
+        <Link href={note.url} className="group flex flex-col justify-between rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card hover:shadow-md transition-colors h-full min-h-[320px] p-8">
             
             <div>
                 {/* Top Row: Category & Read Time */}

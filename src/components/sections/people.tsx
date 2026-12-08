@@ -23,7 +23,7 @@ export function PeopleSection() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {authors.map((person) => (
-                    <div key={person.url} className="bg-card border rounded-3xl p-8 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                    <div key={person.url} className="bg-muted/20 hover:bg-card transition-colors border-2 border-secondary rounded-3xl p-8 flex flex-col justify-between hover:shadow-lg">
                         <div className="flex items-start gap-6 mb-6">
                             <Link href={person.url} className="shrink-0 transition-transform hover:scale-105">
                                 {person.data.avatar ? (
@@ -64,22 +64,22 @@ export function PeopleSection() {
                         <div className="flex items-center justify-between">
                             <div className="flex gap-2">
                                 {person.data.linkedin && (
-                                    <a href={person.data.linkedin} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on LinkedIn`} className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
+                                    <a href={person.data.linkedin} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on LinkedIn`} className="size-9 rounded-xl border-2 border-secondary bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-secondary/80 transition-all">
                                         <Linkedin className="size-4" />
                                     </a>
                                 )}
                                 {person.data.twitter && (
-                                    <a href={`https://twitter.com/${person.data.twitter.replace('@', '')}`} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on X (Twitter)`} className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
+                                    <a href={`https://twitter.com/${person.data.twitter.replace('@', '')}`} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on X (Twitter)`} className="size-9 rounded-xl border-2 border-secondary bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-secondary/80 transition-all">
                                         <Twitter className="size-4" />
                                     </a>
                                 )}
                                 {person.data.github && (
-                                    <a href={person.data.github} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on GitHub`} className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
+                                    <a href={person.data.github} target="_blank" rel="noreferrer" aria-label={`${person.data.title} on GitHub`} className="size-9 rounded-xl border-2 border-secondary bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-secondary/80 transition-all">
                                         <Github className="size-4" />
                                     </a>
                                 )}
                                 {person.data.website && (
-                                    <a href={person.data.website} target="_blank" rel="noreferrer" aria-label={`${person.data.title} website`} className="size-9 rounded-xl border bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all">
+                                    <a href={person.data.website} target="_blank" rel="noreferrer" aria-label={`${person.data.title} website`} className="size-9 rounded-xl border-2 border-secondary bg-background flex items-center justify-center text-muted-foreground hover:text-primary hover:border-secondary/80 transition-all">
                                         <Globe className="size-4" />
                                     </a>
                                 )}

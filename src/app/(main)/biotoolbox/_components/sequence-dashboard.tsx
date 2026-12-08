@@ -43,35 +43,35 @@ export default function SequenceDashboard() {
         <p className="text-muted-foreground text-sm">Real-time calculation of GC content, reverse complement, and translation.</p>
       </div>
 
-      <Card className="p-6">
+      <Card className="p-6 rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors">
         <label className="text-xs font-bold text-primary uppercase tracking-wider block mb-2">Input DNA Sequence</label>
         <Textarea 
           rows={4} 
           placeholder="ATGC..." 
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="font-mono bg-muted/50"
+          className="font-mono bg-muted/50 rounded-xl border-2 border-secondary"
         />
       </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="p-6 flex flex-col items-center justify-center text-center">
+        <Card className="p-6 rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors flex flex-col items-center justify-center text-center">
           <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">GC Content</h3>
           <p className="text-4xl font-bold text-primary mb-1">{stats.gcPercent}%</p>
           <small className="text-muted-foreground">Length: {stats.total} bp</small>
         </Card>
         
-        <Card className="p-6 md:col-span-2 flex flex-col">
+        <Card className="p-6 rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors md:col-span-2 flex flex-col">
           <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">Reverse Complement</h3>
-          <div className="flex-1 bg-muted/30 border border-dashed rounded-md p-3 font-mono text-sm break-all text-muted-foreground overflow-y-auto max-h-32">
+          <div className="flex-1 bg-muted/30 border-2 border-dashed border-secondary rounded-xl p-3 font-mono text-sm break-all text-muted-foreground overflow-y-auto max-h-32">
             {stats.revComp || "Waiting for input..."}
           </div>
         </Card>
       </div>
 
-      <Card className="p-6">
+      <Card className="p-6 rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors">
         <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">Protein Translation (Frame +1)</h3>
-        <div className="bg-muted/30 border border-dashed rounded-md p-3 font-mono text-sm break-all text-muted-foreground max-h-40 overflow-y-auto">
+        <div className="bg-muted/30 border-2 border-dashed border-secondary rounded-xl p-3 font-mono text-sm break-all text-muted-foreground max-h-40 overflow-y-auto">
           {stats.protein || "Waiting for input..."}
         </div>
       </Card>

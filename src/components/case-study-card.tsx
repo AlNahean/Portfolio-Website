@@ -5,8 +5,8 @@ import { Badge } from "@/components/ui/badge";
 
 export function CaseStudyCard({ study }: { study: any }) {
     return (
-        <Link href={study.url} className="group relative flex flex-col gap-6 border rounded-3xl p-4 lg:p-6 bg-card hover:bg-muted/20 transition-colors hover:border-primary/30">
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-muted shrink-0">
+        <Link href={study.url} className="group relative flex flex-col gap-6 border-2 border-secondary rounded-3xl p-4 lg:p-6 bg-muted/20 hover:bg-card transition-colors">
+            <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-muted shrink-0">
                 <Image
                     src={study.data.image}
                     alt={study.data.title}
