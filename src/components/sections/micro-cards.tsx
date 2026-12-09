@@ -306,7 +306,7 @@ export function MicroCardsSection() {
                                         </motion.div>
                                     </button>
                                 </DialogTrigger>
-                                <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none shadow-none md:max-w-4xl max-h-[90vh] overflow-y-auto no-scrollbar">
+                                <DialogContent className="w-full max-w-[calc(100%-2rem)] md:max-w-[920px]! p-0 overflow-hidden bg-transparent border-none shadow-none max-h-[90vh] overflow-y-auto no-scrollbar">
                                     <DialogTitle className="sr-only">Book a Call</DialogTitle>
                                     <DialogDescription className="sr-only">Schedule a 30-minute call using the calendar.</DialogDescription>
                                     <BookingCalendar embedded />

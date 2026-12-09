@@ -22,10 +22,35 @@ function getSortedPosts() {
     );
 }
 
-function estimateReadTime(content: unknown): number {
-    if (typeof content !== "string" || !content.trim()) return 5;
-    const words = content.trim().split(/\s+/).length;
-    return Math.max(1, Math.ceil(words / 200));
+type BlogPost = ReturnType<typeof getSortedPosts>[number];
+
+function estimateReadTime(post: BlogPost): number {
+    const structured = (
+        post.data as {
+            structuredData?: {
+                headings?: Array<{ content?: string }>;
+                contents?: Array<{ content?: string }>;
+            };
+        }
+    ).structuredData;
+
+    let words = 0;
+    if (structured) {
+        for (const h of structured.headings ?? []) {
+            if (h.content) words += h.content.trim().split(/\s+/).filter(Boolean).length;
+        }
+        for (const c of structured.contents ?? []) {
+            if (c.content) words += c.content.trim().split(/\s+/).filter(Boolean).length;
+        }
+    }
+
+    if (words > 0) {
+        return Math.max(1, Math.ceil(words / 200));
+    }
+
+    const fallback = `${post.data.title ?? ""} ${post.data.description ?? ""}`.trim();
+    const fallbackWords = fallback ? fallback.split(/\s+/).length : 0;
+    return Math.max(1, Math.ceil(fallbackWords / 200) || 3);
 }
 
 function getTopTags(posts: ReturnType<typeof getSortedPosts>, limit = 7) {
@@ -228,7 +253,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                                         {new Date(heroPost.data.date ?? "").toLocaleDateString()}
                                     </time>
                                     <span aria-hidden="true">•</span>
-                                    <span>{estimateReadTime(heroPost.data.content)} min read</span>
+                                    <span>{estimateReadTime(heroPost)} min read</span>
                                 </div>
                             </div>
                         </div>
@@ -290,7 +315,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                             const postAuthor = firstSlug
                                 ? authorSource.getPage([firstSlug])
                                 : null;
-                            const readMinutes = estimateReadTime(post.data.content);
+                            const readMinutes = estimateReadTime(post);
 
                             return (
                                 <Link
