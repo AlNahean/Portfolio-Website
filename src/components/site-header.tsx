@@ -8,7 +8,6 @@ import { SiteConfig } from "@/components/site-config"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { CommandMenu } from "@/components/command-menu"
-import { source, blogSource, studySource, guidesSource, ragSource } from "@/lib/source"
 
 export function SiteHeader() {
     return (
@@ -33,18 +32,7 @@ export function SiteHeader() {
                     <div className="ml-auto flex items-center gap-1 sm:gap-2">
                         {/* Wrapper: changed 'hidden md:flex' to 'flex' so it shows on mobile */}
                         <div className="flex items-center">
-                            <CommandMenu
-                                trees={[
-                                    { name: "Docs", tree: source.pageTree },
-                                    { name: "Blog", tree: blogSource.pageTree },
-                                    { name: "Study", tree: studySource.pageTree },
-                                    { name: "Guides", tree: guidesSource.pageTree },
-                                    { name: "RAG", tree: ragSource.pageTree },
-
-
-                                ]}
-                                navItems={siteConfig.navItems}
-                            />
+                            <CommandMenu navItems={siteConfig.navItems} />
                         </div>
 
                         <Separator

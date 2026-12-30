@@ -151,17 +151,59 @@ function BlockViewerToolbar() {
 
 function BlockPreviewArea() {
   const { item, iframeKey, viewport } = useBlockViewer()
+  const containerRef = React.useRef<HTMLDivElement>(null)
+  const [inView, setInView] = React.useState(false)
+  const [isLoaded, setIsLoaded] = React.useState(false)
+
+  React.useEffect(() => {
+    setIsLoaded(false)
+  }, [iframeKey])
+
+  React.useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "200px" }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="p-4 sm:p-8 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#262626_1px,transparent_1px)] [background-size:20px_20px] flex items-center justify-center min-h-[600px] w-full min-w-0">
+    <div
+      ref={containerRef}
+      className="p-4 sm:p-8 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#262626_1px,transparent_1px)] [background-size:20px_20px] flex items-center justify-center min-h-[600px] w-full min-w-0"
+    >
       <div
         style={{ width: VIEWPORTS[viewport], maxWidth: "100%" }}
-        className="transition-all duration-500 ease-in-out shadow-2xl rounded-xl overflow-hidden border bg-background min-w-0"
+        className="relative h-[600px] transition-all duration-500 ease-in-out shadow-2xl rounded-xl overflow-hidden border bg-background min-w-0"
       >
-        <iframe
-          key={iframeKey}
-          src={`/view/${item.name}`}
-          className="w-full h-[600px] border-none"
-        />
+        {!isLoaded && (
+          <div className="absolute inset-0 flex flex-col gap-3 p-6 bg-muted/30 animate-pulse">
+            <div className="h-6 w-40 rounded-md bg-muted" />
+            <div className="flex-1 w-full rounded-lg bg-muted/70" />
+            <div className="h-4 w-2/3 rounded-md bg-muted" />
+          </div>
+        )}
+        {inView && (
+          <iframe
+            key={iframeKey}
+            src={`/view/${item.name}`}
+            title={`${item.name} preview`}
+            loading="lazy"
+            onLoad={() => setIsLoaded(true)}
+            className={cn(
+              "w-full h-[600px] border-none transition-opacity duration-300",
+              isLoaded ? "opacity-100" : "opacity-0"
+            )}
+          />
+        )}
       </div>
     </div>
   )

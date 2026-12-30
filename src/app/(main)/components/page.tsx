@@ -40,11 +40,11 @@ export default function ComponentsShowcasePage() {
                                     <p className="text-muted-foreground text-sm">Interactive 3D component with React Three Fiber.</p>
                                 </div>
                                 <Button variant="ghost" size="sm" asChild>
-                                    <Link href="/docs/physics-badge">Docs <ArrowRight className="ml-2 size-4"/></Link>
+                                    <Link href="/docs/physics-badge" prefetch={true}>Docs <ArrowRight className="ml-2 size-4"/></Link>
                                 </Button>
                             </div>
                             {/* This magically loads the demo from your registry! */}
-                            <ComponentPreview name="physics-badge-demo" className="min-h-[400px]" />
+                            <ComponentPreview name="physics-badge-demo" className="h-[400px]" />
                         </div>
 
                         {/* Item 2: File Uploader */}
@@ -55,10 +55,10 @@ export default function ComponentsShowcasePage() {
                                     <p className="text-muted-foreground text-sm">Drag & drop with size validation.</p>
                                 </div>
                                 <Button variant="ghost" size="sm" asChild>
-                                    <Link href="/docs/file-uploader">Docs <ArrowRight className="ml-2 size-4"/></Link>
+                                    <Link href="/docs/file-uploader" prefetch={true}>Docs <ArrowRight className="ml-2 size-4"/></Link>
                                 </Button>
                             </div>
-                            <ComponentPreview name="file-uploader-demo" className="min-h-[400px]" />
+                            <ComponentPreview name="file-uploader-demo" className="h-[400px]" />
                         </div>
 
                         {/* Item 3: Your standard Button */}
@@ -69,7 +69,7 @@ export default function ComponentsShowcasePage() {
                                     <p className="text-muted-foreground text-sm">CVA-based custom button variants.</p>
                                 </div>
                             </div>
-                            <ComponentPreview name="my-button-demo" className="min-h-[200px]" />
+                            <ComponentPreview name="my-button-demo" className="h-[220px]" />
                         </div>
 
                     </div>

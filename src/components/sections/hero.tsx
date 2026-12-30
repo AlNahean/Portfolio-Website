@@ -1,29 +1,8 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin, Award, Microscope } from "lucide-react";
-
-const PhysicsBadge = dynamic(() => import("@/registry/ui/physics-badge"), {
-    ssr: false,
-});
+import { HeroBadgeClient } from "./hero-badge-client";
 
 export function HeroSection() {
-    const [showBadge, setShowBadge] = useState(false);
-
-    useEffect(() => {
-        if (!window.matchMedia("(min-width: 1024px)").matches) return;
-
-        const activate = () => setShowBadge(true);
-        const events = ["pointermove", "pointerdown", "keydown", "scroll"] as const;
-        events.forEach((evt) => window.addEventListener(evt, activate, { once: true, passive: true }));
-
-        return () => {
-            events.forEach((evt) => window.removeEventListener(evt, activate));
-        };
-    }, []);
-
     return (
         <section id="about" className="relative w-full min-h-[calc(100vh_-_65px)] flex items-center overflow-hidden pb-8">
 
@@ -31,7 +10,7 @@ export function HeroSection() {
             {/* Positioned absolutely to fill the right half, serving as a backdrop for the whole hero */}
             <div className="absolute inset-0 z-0 hidden lg:block">
                 {/* Physics Badge loads only on desktop after interaction so it doesn't block initial render */}
-                {showBadge && <PhysicsBadge className="w-full h-full" anchorX={4} />}
+                <HeroBadgeClient />
 
                 {/* Gradient fades to ensure text readability on the left */}
                 <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent pointer-events-none" />

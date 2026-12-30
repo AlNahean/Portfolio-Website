@@ -11,6 +11,7 @@ export async function generateImageMetadata({
     const page = guidesSource.getPage([slug]);
     return [
         {
+            id: "default",
             alt: page?.data.title || "Guide",
             size: { width: 1200, height: 630 },
             contentType: "image/png",

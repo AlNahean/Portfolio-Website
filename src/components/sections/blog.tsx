@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import { PrefetchLink } from "@/components/prefetch-link";
 import { blogSource } from "@/lib/source";
 
 export function BlogSection() {
@@ -27,7 +27,7 @@ export function BlogSection() {
                     {/* Blog Grid */}
                     <div className="grid gap-8 md:grid-cols-3">
                         {posts.map((post) => (
-                            <Link
+                            <PrefetchLink
                                 key={post.url}
                                 href={post.url}
                                 className="group flex flex-col bg-muted/20 hover:bg-card border-2 border-secondary rounded-3xl p-2 transition-colors duration-300 hover:shadow-lg"
@@ -39,6 +39,8 @@ export function BlogSection() {
                                             src={post.data.image}
                                             alt={post.data.title}
                                             fill
+                                            quality={60}
+                                            sizes="(max-width: 768px) 92vw, 33vw"
                                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                                         />
                                     ) : (
@@ -58,7 +60,7 @@ export function BlogSection() {
                                         {post.data.description}
                                     </p>
                                 </div>
-                            </Link>
+                            </PrefetchLink>
                         ))}
                     </div>
                 </div>

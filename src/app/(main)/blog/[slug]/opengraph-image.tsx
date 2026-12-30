@@ -13,6 +13,7 @@ export async function generateImageMetadata({
     const post = blogSource.getPage([slug]);
     return [
         {
+            id: "default",
             alt: post?.data.title || "Blog Post",
             size: { width: 1200, height: 630 },
             contentType: "image/png",

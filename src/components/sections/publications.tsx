@@ -70,7 +70,7 @@ export function PublicationsSection() {
                                     <h3 className="text-lg font-bold leading-tight text-foreground group-hover:text-primary transition-colors cursor-pointer">{pub.title}</h3>
                                 </Link>
                                 <p className="text-sm text-muted-foreground">{pub.authors}</p>
-                                <p className="text-xs text-muted-foreground/70 font-mono italic">↳ {pub.venue}</p>
+                                <p className="text-xs text-muted-foreground font-mono italic">↳ {pub.venue}</p>
                             </div>
 
                             {/* Links */}

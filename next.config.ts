@@ -7,8 +7,12 @@ const nextConfig: NextConfig = {
     "/blog": ["./content/blog/**/*"],
     "/llm/**": ["./content/**/*"],
   },
+  logging: {
+    browserToTerminal: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [60, 65, 75],
     dangerouslyAllowSVG: true,
     remotePatterns: [
       { protocol: "https", hostname: "**" },
@@ -66,9 +70,6 @@ const nextConfig: NextConfig = {
       },
     ];
 
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   typescript: {
     ignoreBuildErrors: true,

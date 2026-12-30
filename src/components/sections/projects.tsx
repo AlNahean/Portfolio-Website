@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project-card";
 import { projectSource } from "@/lib/source";
-import Link from "next/link";
+import { PrefetchLink } from "@/components/prefetch-link";
 import { ArrowRight } from "lucide-react";
 
 export function ProjectsSection() {
@@ -22,9 +22,9 @@ export function ProjectsSection() {
                             </p>
                         </div>
                         <Button asChild>
-                            <Link href="/projects">
+                            <PrefetchLink href="/projects" prefetchOnIdle>
                                 View All Projects <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
+                            </PrefetchLink>
                         </Button>
                     </div>
 

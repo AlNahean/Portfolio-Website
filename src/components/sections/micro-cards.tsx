@@ -1,38 +1,24 @@
-"use client";
-
 import React from "react";
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { Terminal, Globe, Code2, BrainCircuit, PenTool } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-
-const BookingCalendar = dynamic(
-    () => import("@/components/booking-calendar").then((m) => m.BookingCalendar),
-    { ssr: false }
-);
+import { BookingDialogTrigger } from "./booking-dialog-trigger";
 
 // ----------------------------------------------------------------------
-// Reusable Framer Motion Arrow Icon
+// Reusable Hover Arrow Icon (CSS transition — no framer-motion bundle)
 // ----------------------------------------------------------------------
 
 
 // idea from https://www.braydoncoyer.dev/ 
 const ArrowIcon = () => (
-    <motion.div
-        variants={{
-            initial: { opacity: 0, y: 0, rotate: 6 },
-            hover: { opacity: 1, y: -8, rotate: 0 },
-        }}
-        transition={{ duration: 0.3 }}
-        className="absolute bottom-4 right-4 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10"
+    <div
+        className="absolute bottom-4 right-4 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 opacity-0 rotate-6 translate-y-0 transition-all duration-300 group-hover:opacity-100 group-hover:-translate-y-2 group-hover:rotate-0"
     >
         <svg className="h-5 w-5 text-primary" width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.25 15.25V6.75H8.75"></path>
             <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 7L6.75 17.25"></path>
         </svg>
-    </motion.div>
+    </div>
 );
 
 export function MicroCardsSection() {
@@ -57,9 +43,7 @@ export function MicroCardsSection() {
                         {/* CARD 1: Learn More About Me */}
                         <div className="col-span-1 md:col-span-5 lg:col-span-5 lg:row-span-6">
                             <Link href="/authors/nahean" className="block outline-none h-full">
-                                <motion.div
-                                    initial="initial"
-                                    whileHover="hover"
+                                <div
                                     className="group relative flex flex-col rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors p-6 overflow-hidden h-[275px] md:h-[304px] lg:h-[220px]"
                                 >
                                     <ArrowIcon />
@@ -82,29 +66,22 @@ export function MicroCardsSection() {
                                                     <div className="grid h-full place-items-center rounded-2xl bg-secondary shadow-[inset_0px_2px_1.5px_0px_rgba(0,0,0,0.05)] dark:shadow-[inset_0px_2px_1.5px_0px_rgba(255,255,255,0.05)]" />
                                                 </div>
                                             </div>
-                                            <motion.img
-                                                variants={{
-                                                    initial: { rotate: 8, scale: 1 },
-                                                    hover: { rotate: 4, scale: 1.05 },
-                                                }}
-                                                transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                                                className="absolute -top-1 left-0 h-[270px] w-[180px] rounded-lg object-cover shadow-xl grayscale-[0.2]"
+                                            <img
+                                                className="absolute -top-1 left-0 h-[270px] w-[180px] rounded-lg object-cover shadow-xl grayscale-[0.2] rotate-[8deg] scale-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-4 group-hover:scale-105"
                                                 src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=360&auto=format&fit=crop"
                                                 alt="A headshot"
                                                 loading="lazy"
                                             />
                                         </div>
                                     </div>
-                                </motion.div>
+                                </div>
                             </Link>
                         </div>
 
                         {/* CARD 2: Connections */}
                         <div className="md:col-span-12 lg:col-span-7 lg:row-span-8 ">
                             <Link href="/connections" className="block outline-none h-full">
-                                <motion.div
-                                    initial="initial"
-                                    whileHover="hover"
+                                <div
                                     className="group relative flex flex-col rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors overflow-hidden h-[300px]"
                                 >
                                     <ArrowIcon />
@@ -139,35 +116,25 @@ export function MicroCardsSection() {
                                             </span>
 
                                             {/* Floating Avatars */}
-                                            <motion.span
-                                                className="hidden md:block"
-                                                variants={{
-                                                    hover: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } }
-                                                }}
-                                            >
+                                            <span className="hidden md:block">
                                                 {[
-                                                    { seed: "1", top: "55%", left: "23%", size: "w-12 h-12" },
-                                                    { seed: "2", top: "53%", left: "67%", size: "w-16 h-16" },
-                                                    { seed: "3", top: "4%", left: "32%", size: "w-14 h-14" },
-                                                    { seed: "4", top: "15%", left: "78%", size: "w-10 h-10" },
-                                                    { seed: "5", top: "5%", left: "7%", size: "w-9 h-9" },
+                                                    { seed: "1", top: "55%", left: "23%", size: "w-12 h-12", delay: "100ms" },
+                                                    { seed: "2", top: "53%", left: "67%", size: "w-16 h-16", delay: "150ms" },
+                                                    { seed: "3", top: "4%", left: "32%", size: "w-14 h-14", delay: "200ms" },
+                                                    { seed: "4", top: "15%", left: "78%", size: "w-10 h-10", delay: "250ms" },
+                                                    { seed: "5", top: "5%", left: "7%", size: "w-9 h-9", delay: "300ms" },
                                                 ].map((avatar, idx) => (
-                                                    <motion.div
+                                                    <div
                                                         key={idx}
-                                                        variants={{
-                                                            initial: { opacity: 0, scale: 0.5, y: 15 },
-                                                            hover: { opacity: 1, scale: 1, y: 0 },
-                                                        }}
-                                                        transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                                                        className={`absolute ${avatar.size} p-1 z-10`}
-                                                        style={{ top: avatar.top, left: avatar.left }}
+                                                        className={`absolute ${avatar.size} p-1 z-10 opacity-0 scale-50 translate-y-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0`}
+                                                        style={{ top: avatar.top, left: avatar.left, transitionDelay: avatar.delay }}
                                                     >
                                                         <div className="rounded-full border border-border bg-background p-1 w-full h-full">
                                                             <img className="rounded-full w-full h-full bg-muted object-cover" src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${avatar.seed}`} alt="Connection" />
                                                         </div>
-                                                    </motion.div>
+                                                    </div>
                                                 ))}
-                                            </motion.span>
+                                            </span>
                                         </div>
 
                                         <div className="z-20 mt-auto w-full text-balance text-center">
@@ -175,16 +142,14 @@ export function MicroCardsSection() {
                                             <p className="mt-1 text-sm text-muted-foreground">An evolving list of people I've met and those I wish to meet.</p>
                                         </div>
                                     </div>
-                                </motion.div>
+                                </div>
                             </Link>
                         </div>
 
                         {/* CARD 3: Toolbox */}
                         <div className="md:col-span-7 md:row-start-1 lg:col-span-5 lg:row-span-7">
                             <Link href="/toolbox" className="block outline-none h-full">
-                                <motion.div
-                                    initial="initial"
-                                    whileHover="hover"
+                                <div
                                     className="group relative flex flex-col rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors p-6 overflow-hidden md:h-[304px] lg:h-[300px]"
                                 >
                                     <ArrowIcon />
@@ -198,27 +163,20 @@ export function MicroCardsSection() {
                                         <p className="mt-1 text-sm text-muted-foreground">Check out my favorite tools and spots around the web.</p>
                                     </div>
 
-                                    <motion.div
+                                    <div
                                         className="mt-10 flex items-center justify-center gap-3 z-30 md:mt-12"
-                                        variants={{
-                                            hover: { transition: { staggerChildren: 0.05 } }
-                                        }}
                                     >
                                         {[
-                                            { icon: <Terminal className="size-8 text-red-500" />, size: 110 },
-                                            { icon: <Globe className="size-8 text-blue-500" />, size: 110 },
-                                            { icon: <Code2 className="size-10 text-sky-500" />, size: 130 },
-                                            { icon: <BrainCircuit className="size-8 text-purple-500" />, size: 110 },
-                                            { icon: <PenTool className="size-8 text-green-500" />, size: 110 },
+                                            { icon: <Terminal className="size-8 text-red-500" />, size: 110, delay: "0ms" },
+                                            { icon: <Globe className="size-8 text-blue-500" />, size: 110, delay: "50ms" },
+                                            { icon: <Code2 className="size-10 text-sky-500" />, size: 130, delay: "100ms" },
+                                            { icon: <BrainCircuit className="size-8 text-purple-500" />, size: 110, delay: "150ms" },
+                                            { icon: <PenTool className="size-8 text-green-500" />, size: 110, delay: "200ms" },
                                         ].map((tool, idx) => (
-                                            <motion.div
+                                            <div
                                                 key={idx}
-                                                variants={{
-                                                    initial: { y: 0 },
-                                                    hover: { y: -12 }
-                                                }}
-                                                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                                                className="inline-block text-center shrink-0"
+                                                className="inline-block text-center shrink-0 translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3"
+                                                style={{ transitionDelay: tool.delay }}
                                             >
                                                 {/* Original precise DOM structure for the boxes */}
                                                 <div
@@ -229,21 +187,18 @@ export function MicroCardsSection() {
                                                         {tool.icon}
                                                     </div>
                                                 </div>
-                                            </motion.div>
+                                            </div>
                                         ))}
-                                    </motion.div>
-                                </motion.div>
+                                    </div>
+                                </div>
                             </Link>
                         </div>
 
                         {/* CARD 4: Book a call */}
                         <div className="md:col-span-12 lg:col-span-7 lg:row-span-5">
-                            <Dialog>
-                                <DialogTrigger asChild>
-                                    <button type="button" className="block w-full text-left outline-none h-full cursor-pointer">
-                                        <motion.div
-                                            initial="initial"
-                                            whileHover="hover"
+                            <BookingDialogTrigger>
+                                <button type="button" className="block w-full text-left outline-none h-full cursor-pointer">
+                                        <div
                                             className="group relative flex flex-col rounded-3xl border-2 border-secondary bg-muted/20 hover:bg-card transition-colors p-6 overflow-hidden h-[220px]"
                                         >
                                             <ArrowIcon />
@@ -256,12 +211,8 @@ export function MicroCardsSection() {
                                                 </div>
 
                                                 <div className="absolute left-[43%] top-7 md:-right-14 md:left-auto">
-                                                    <motion.div
-                                                        variants={{
-                                                            initial: { x: 0, y: 0 },
-                                                            hover: { x: -24, y: -12 }
-                                                        }}
-                                                        transition={{ type: "spring", stiffness: 150, damping: 20 }}
+                                                    <div
+                                                        className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-6 group-hover:-translate-y-3"
                                                     >
                                                         {/* Original exact DOM structure for calendar */}
                                                         <div
@@ -300,18 +251,12 @@ export function MicroCardsSection() {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </motion.div>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </motion.div>
-                                    </button>
-                                </DialogTrigger>
-                                <DialogContent className="w-full max-w-[calc(100%-2rem)] md:max-w-[920px]! p-0 overflow-hidden bg-transparent border-none shadow-none max-h-[90vh] overflow-y-auto no-scrollbar">
-                                    <DialogTitle className="sr-only">Book a Call</DialogTitle>
-                                    <DialogDescription className="sr-only">Schedule a 30-minute call using the calendar.</DialogDescription>
-                                    <BookingCalendar embedded />
-                                </DialogContent>
-                            </Dialog>
+                                        </div>
+                                </button>
+                            </BookingDialogTrigger>
                         </div>
 
                     </div>

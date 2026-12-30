@@ -13,6 +13,7 @@ export async function generateImageMetadata({
     const page = source.getPage([slug]);
     return [
         {
+            id: "default",
             alt: page?.data.title || "Documentation",
             size: { width: 1200, height: 630 },
             contentType: "image/png",

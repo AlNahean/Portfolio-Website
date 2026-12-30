@@ -6,7 +6,6 @@ import { LayoutProvider } from "@/hooks/use-layout";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/lib/config";
-import { RootProvider } from "fumadocs-ui/provider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -66,15 +65,13 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider>
           <LayoutProvider>
-            <RootProvider>
-              {children}
-            </RootProvider>
+            {children}
             <TailwindIndicator />
             <Toaster position="top-center" />
           </LayoutProvider>
         </ThemeProvider>
-        <Analytics />
-        {process.env.NEXT_PUBLIC_GA_ID && (
+        {process.env.VERCEL === "1" && <Analytics />}
+        {process.env.VERCEL === "1" && process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}
       </body>

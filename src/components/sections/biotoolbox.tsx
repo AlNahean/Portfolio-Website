@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
     Search, Hexagon, AlignLeft, Calculator,
     LineChart, Table, AlignCenter, Network, FileCode
 } from "lucide-react";
 
-import SequenceDashboard from "@/app/(main)/biotoolbox/_components/sequence-dashboard";
+const SequenceDashboard = dynamic(() => import("@/app/(main)/biotoolbox/_components/sequence-dashboard"), {
+    ssr: false,
+    loading: () => <div className="h-[420px] w-full animate-pulse rounded-2xl bg-muted/40" />,
+});
 
 const SequenceViewer = dynamic(() => import("@/app/(main)/biotoolbox/_components/sequence-viewer"), { ssr: false });
 const FastaFormatter = dynamic(() => import("@/app/(main)/biotoolbox/_components/fasta-formatter"), { ssr: false });
@@ -33,10 +36,28 @@ const TOOLS = [
 
 export function BioToolboxSection() {
     const [activeTool, setActiveTool] = useState(TOOLS[0].id);
+    const [inView, setInView] = useState(false);
+    const sectionRef = useRef<HTMLElement>(null);
     const ActiveComponent = TOOLS.find((t) => t.id === activeTool)?.Component ?? SequenceDashboard;
 
+    useEffect(() => {
+        const el = sectionRef.current;
+        if (!el) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setInView(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: "300px" }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <section id="biotoolbox" className="py-24 container-wrapper 3xl:fixed:px-0 px-6 scroll-mt-16">
+        <section ref={sectionRef} id="biotoolbox" className="py-24 container-wrapper 3xl:fixed:px-0 px-6 scroll-mt-16">
             <div className="3xl:fixed:container max-w-8xl mx-auto flex flex-col h-full">
 
                 {/* Section Header */}
@@ -75,7 +96,11 @@ export function BioToolboxSection() {
 
                     {/* Main Content Area */}
                     <div className="flex-1 bg-muted/20 hover:bg-card transition-colors border-2 border-secondary rounded-3xl p-4 md:p-6 overflow-y-auto shadow-sm relative min-h-[60vh] md:min-h-0">
-                        <ActiveComponent />
+                        {inView ? (
+                            <ActiveComponent />
+                        ) : (
+                            <div className="h-[420px] w-full animate-pulse rounded-2xl bg-muted/40" />
+                        )}
                     </div>
 
                 </div>

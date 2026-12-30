@@ -64,7 +64,7 @@
     "maplibre-gl": "^5.19.0",
     "meshline": "^3.3.1",
     "motion": "^12.38.0",
-    "next": "15.5.9",
+    "next": "^16.5.3",
     "next-themes": "^0.4.6",
     "plotly.js-dist-min": "^3.4.0",
     "prisma": "^5.22.0",
@@ -95,9 +95,10 @@
     "@types/react-cytoscapejs": "^1.2.6",
     "@types/react-dom": "^19",
     "@types/react-plotly.js": "^2.6.4",
+    "agent-browser": "^0.45.1",
     "cross-env": "^10.1.0",
     "eslint": "^9",
-    "eslint-config-next": "15.5.4",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
@@ -118,5 +119,11 @@
   },
   "overrides": {
     "zustand": "4.5.5"
-  }
+  },
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ]
 }

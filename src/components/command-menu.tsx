@@ -15,7 +15,7 @@ import { ArrowRight, Search } from 'lucide-react'; // Added Search icon
 import { CornerDownLeftIcon, SquareDashedIcon } from "lucide-react"
 
 import { showMcpDocs } from "@/lib/flags"
-import { source } from "@/lib/source"
+import type { source } from "@/lib/source"
 import { cn } from "@/lib/utils"
 import { useConfig } from "@/hooks/use-config"
 import { useIsMac } from "@/hooks/use-is-mac"
@@ -41,19 +41,47 @@ import {
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Separator } from "@/components/ui/separator"
 
+type CommandTreeEntry = { name: string; tree: typeof source.pageTree }
+
+let cachedCommandTrees: CommandTreeEntry[] | null = null
+
 export function CommandMenu({
-    trees,
+    trees: initialTrees,
     navItems,
     ...props
 }: DialogProps & {
-    trees: { name: string; tree: typeof source.pageTree }[]
+    trees?: CommandTreeEntry[]
     navItems?: { href: string; label: string }[]
 }) {
     const router = useRouter()
     const isMac = useIsMac()
     const [config] = useConfig()
     const [open, setOpen] = React.useState(false)
+    const [trees, setTrees] = React.useState<CommandTreeEntry[]>(
+        initialTrees ?? cachedCommandTrees ?? []
+    )
     const [renderDelayedGroups, setRenderDelayedGroups] = React.useState(false)
+
+    React.useEffect(() => {
+        if (!open || initialTrees || trees.length > 0) return
+        if (cachedCommandTrees) {
+            setTrees(cachedCommandTrees)
+            return
+        }
+        let cancelled = false
+        fetch("/api/command-trees")
+            .then((res) => (res.ok ? res.json() : []))
+            .then((data: CommandTreeEntry[]) => {
+                if (Array.isArray(data) && data.length > 0) {
+                    cachedCommandTrees = data
+                    if (!cancelled) setTrees(data)
+                }
+            })
+            .catch(() => {})
+        return () => {
+            cancelled = true
+        }
+    }, [open, initialTrees, trees.length])
     const [selectedType, setSelectedType] = React.useState<
         "page" | "component" | null
     >(null)
