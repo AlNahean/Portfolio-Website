@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LayoutProvider } from "@/hooks/use-layout";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { Toaster } from "@/components/ui/sonner";
+import { SmoothAnchorScroll } from "@/components/smooth-anchor-scroll";
 import { siteConfig } from "@/lib/config";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -67,6 +68,7 @@ export default function RootLayout({
           <LayoutProvider>
             {children}
             <TailwindIndicator />
+            <SmoothAnchorScroll />
             <Toaster position="top-center" />
           </LayoutProvider>
         </ThemeProvider>

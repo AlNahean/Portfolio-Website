@@ -155,10 +155,6 @@
     @apply bg-selection text-selection-foreground;
   }
 
-  html {
-    @apply scroll-smooth;
-  }
-
   body {
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
