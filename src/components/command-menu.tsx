@@ -91,6 +91,10 @@ export function CommandMenu({
     const inputRef = React.useRef<HTMLInputElement>(null)
 
     const toolsAndPages = [
+        { name: "Tools", url: "/tools", keywords: ["utilities", "toolkit", "generators"] },
+        { name: "QR Code Generator", url: "/tools/qr-code-generator", keywords: ["qr", "barcode", "generator", "svg", "png"] },
+        { name: "Image Converter", url: "/tools/image-converter", keywords: ["image", "convert", "ffmpeg", "webp", "avif", "png", "jpg", "ico", "heic"] },
+        { name: "Video Converter", url: "/tools/video-converter", keywords: ["video", "convert", "ffmpeg", "mp4", "webm", "gif", "trim", "cut", "mp3"] },
         { name: "Journey", url: "/journey", keywords: ["life", "timeline"] },
         { name: "Blocks", url: "/blocks", keywords: ["layouts", "templates", "sections", "gallery"] },
         { name: "Components", url: "/components", keywords: ["ui", "gallery", "showcase", "library"] },

@@ -18,6 +18,7 @@ export const siteConfig = {
     { href: "/", label: "Home" },
     { href: "/blocks", label: "Blocks" },
     { href: "/components", label: "Components" },
+    { href: "/tools", label: "Tools" },
     { href: "/blog", label: "Blog" },
     { href: "/docs", label: "Docs" },
     { href: "/rag", label: "RAG" },

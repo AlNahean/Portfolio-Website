@@ -69,7 +69,7 @@ export default function RootLayout({
             {children}
             <TailwindIndicator />
             <SmoothAnchorScroll />
-            <Toaster position="top-center" />
+            <Toaster position="bottom-right" />
           </LayoutProvider>
         </ThemeProvider>
         {process.env.VERCEL === "1" && <Analytics />}
